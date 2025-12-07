@@ -1,0 +1,30 @@
+# General
+.DS_Store
+.idea
+.vscode/
+
+# Flutter / Mobile
+**/mobile/build/
+**/mobile/.dart_tool/
+**/mobile/.flutter-plugins
+**/mobile/.flutter-plugins-dependencies
+**/mobile/.pub-cache/
+**/mobile/.packages
+**/mobile/.pub/
+**/mobile/pubspec.lock
+
+# Node / Web / Functions
+**/node_modules/
+**/web/.next/
+**/web/out/
+**/web/build/
+**/web/.env
+**/web/.env.local
+**/functions/lib/
+**/functions/node_modules/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Firebase
+.firebase/

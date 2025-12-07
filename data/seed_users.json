@@ -1,0 +1,22 @@
+[
+    {
+        "id": "student_001",
+        "phoneNumber": "+966501234567",
+        "role": "student",
+        "name": "Ahmed Al-Farsi",
+        "grade": "11",
+        "curriculum": "Saudi National",
+        "walletBalance": 500,
+        "createdAt": "2024-01-01T10:00:00Z"
+    },
+    {
+        "id": "student_002",
+        "phoneNumber": "+971509876543",
+        "role": "student",
+        "name": "Fatima Khalil",
+        "grade": "12",
+        "curriculum": "IGCSE",
+        "walletBalance": 1200,
+        "createdAt": "2024-01-02T11:00:00Z"
+    }
+]

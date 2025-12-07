@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ---
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && 
+             (
+               (getUserData().role is list && role in getUserData().role) || 
+               (getUserData().role is string && (
+                 getUserData().role == role || 
+                 getUserData().role.matches('.*"' + role + '".*')
+               ))
+             );
+    }
+
+    function isSuperAdmin() {
+      return hasRole('super-admin');
+    }
+
+    function isSchoolAdmin() {
+      return hasRole('school-admin');
+    }
+
+    function isTeacher() {
+      return hasRole('teacher');
+    }
+
+    function isStudent() {
+      return hasRole('student');
+    }
+
+    // --- Collection Rules ---
+
+    // Users Collection
+    // Allow public read for tutors so guests can see the list
+    // Allow authenticated read for everyone else
+    match /users/{userId} {
+      allow read: if (resource.data.role == 'tutor') || isAuthenticated(); 
+      allow write: if isSuperAdmin() || request.auth.uid == userId || (
+        isSchoolAdmin() && 
+        (resource == null || resource.data.schoolId == getUserData().schoolId) &&
+        request.resource.data.schoolId == getUserData().schoolId
+      );
+      
+      // Availability Subcollection
+      match /availability/{slotId} {
+        allow read: if isAuthenticated(); // Students need to read slots
+        allow write: if request.auth.uid == userId; // Only tutor can manage their slots
+      }
+    }
+
+    // Bookings Collection
+    match /bookings/{bookingId} {
+        allow read: if isAuthenticated();
+        
+        // Strict creation rules
+        allow create: if isAuthenticated() 
+           && request.resource.data.studentId == request.auth.uid
+           && request.resource.data.price >= 0
+           && request.resource.data.status in ['pending', 'confirmed', 'pending_payment'];
+           
+        // Updates: Only Status changes or cancellations allowed usually, 
+        // but for now we keep it simple but ensure ownership.
+        allow update: if isAuthenticated() 
+           && (resource.data.studentId == request.auth.uid || resource.data.tutorId == request.auth.uid);
+        
+        match /messages/{messageId} {
+            allow read, write: if isAuthenticated();
+        }
+    }
+
+    // Schools Collection
+    match /schools/{schoolId} {
+      allow read: if isAuthenticated();
+      allow create: if isSuperAdmin();
+      allow update: if isSuperAdmin() || (isSchoolAdmin() && getUserData().schoolId == schoolId);
+      allow delete: if isSuperAdmin();
+    }
+
+    // Settings Collection (Global)
+    match /settings/{settingId} {
+      allow read: if isAuthenticated();
+      allow write: if isSuperAdmin();
+    }
+    
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

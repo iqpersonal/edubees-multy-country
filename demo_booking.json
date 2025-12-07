@@ -1,0 +1,9 @@
+{
+    "tutorId": "tutor_001",
+    "studentId": "demo_student",
+    "subject": "Math",
+    "status": "confirmed",
+    "scheduledAt": "2025-12-06T10:00:00Z",
+    "duration": 60,
+    "price": 150
+}

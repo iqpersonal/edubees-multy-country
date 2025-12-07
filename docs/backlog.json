@@ -1,0 +1,48 @@
+[
+    {
+        "id": "EPIC-1",
+        "title": "MVP Launch",
+        "type": "Epic",
+        "priority": "High",
+        "stories": [
+            {
+                "id": "STORY-1",
+                "title": "User Authentication (OTP)",
+                "priority": "High"
+            },
+            {
+                "id": "STORY-2",
+                "title": "Tutor Profile & Availability",
+                "priority": "High"
+            },
+            {
+                "id": "STORY-3",
+                "title": "Booking & Payments",
+                "priority": "High"
+            },
+            {
+                "id": "STORY-4",
+                "title": "Live Class (Video/Audio)",
+                "priority": "High"
+            }
+        ]
+    },
+    {
+        "id": "EPIC-2",
+        "title": "AI Features",
+        "type": "Epic",
+        "priority": "Medium",
+        "stories": [
+            {
+                "id": "STORY-5",
+                "title": "AI Homework Helper (OCR)",
+                "priority": "Medium"
+            },
+            {
+                "id": "STORY-6",
+                "title": "AI Quiz Generator",
+                "priority": "Low"
+            }
+        ]
+    }
+]

@@ -1,0 +1,12 @@
+[
+    {
+        "id": "booking_001",
+        "studentId": "student_001",
+        "tutorId": "tutor_001",
+        "startTime": "2024-12-10T14:00:00Z",
+        "endTime": "2024-12-10T15:00:00Z",
+        "status": "confirmed",
+        "price": 150,
+        "currency": "SAR"
+    }
+]

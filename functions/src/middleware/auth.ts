@@ -1,0 +1,47 @@
+import { Request, Response, NextFunction } from 'express';
+import { firebaseAdmin } from '../config/firebase';
+
+export interface AuthRequest extends Request {
+    user?: {
+        userId: string;
+        role?: string;
+        email?: string;
+        phone_number?: string;
+    };
+}
+
+export const authMiddleware = async (req: AuthRequest, res: Response, next: NextFunction) => {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        res.status(401).json({ error: 'Unauthorized: No token provided' });
+        return;
+    }
+
+    const token = authHeader.split('Bearer ')[1];
+
+    try {
+        const decodedToken = await firebaseAdmin.auth().verifyIdToken(token);
+
+        // In a real app, you might look up the user in Firestore to get their role
+        // For now, we'll try to get it from custom claims or default to 'student'
+        // or fetch it from the 'users' collection if needed.
+
+        // Let's fetch the user role from Firestore to be consistent with our seed data
+        const userDoc = await firebaseAdmin.firestore().collection('users').doc(decodedToken.uid).get();
+        const userData = userDoc.data();
+
+        req.user = {
+            userId: decodedToken.uid,
+            email: decodedToken.email,
+            phone_number: decodedToken.phone_number,
+            role: userData?.role || 'student' // Default to student if not found
+        };
+
+        next();
+    } catch (error) {
+        console.error('Error verifying auth token:', error);
+        res.status(403).json({ error: 'Unauthorized: Invalid token' });
+        return;
+    }
+};

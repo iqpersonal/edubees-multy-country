@@ -1,0 +1,35 @@
+[
+    {
+        "id": "tutor_001",
+        "phoneNumber": "+966505555555",
+        "role": "tutor",
+        "name": "Dr. Sarah Othman",
+        "bio": "Expert Math tutor with 10 years experience in Qudrat and Tahseeli.",
+        "subjects": [
+            "Math",
+            "Qudrat",
+            "Tahseeli"
+        ],
+        "hourlyRate": 150,
+        "currency": "SAR",
+        "rating": 4.9,
+        "verified": true,
+        "availability": []
+    },
+    {
+        "id": "tutor_002",
+        "phoneNumber": "+966506666666",
+        "role": "tutor",
+        "name": "Mr. John Smith",
+        "bio": "Native English speaker specializing in IGCSE English and SAT prep.",
+        "subjects": [
+            "English",
+            "SAT"
+        ],
+        "hourlyRate": 200,
+        "currency": "SAR",
+        "rating": 4.8,
+        "verified": true,
+        "availability": []
+    }
+]

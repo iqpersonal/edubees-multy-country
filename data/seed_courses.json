@@ -1,0 +1,24 @@
+[
+    {
+        "id": "course_001",
+        "title": "Qudrat Mastery: Quantitative Section",
+        "titleAr": "إتقان القدرات: القسم الكمي",
+        "subject": "Math",
+        "level": "High School",
+        "curriculum": "Saudi National",
+        "price": 300,
+        "currency": "SAR",
+        "tutorId": "tutor_001"
+    },
+    {
+        "id": "course_002",
+        "title": "IGCSE Physics: Forces and Motion",
+        "titleAr": "فيزياء IGCSE: القوى والحركة",
+        "subject": "Physics",
+        "level": "Grade 10",
+        "curriculum": "IGCSE",
+        "price": 250,
+        "currency": "SAR",
+        "tutorId": "tutor_003"
+    }
+]
