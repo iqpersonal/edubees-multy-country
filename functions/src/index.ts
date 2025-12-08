@@ -6,6 +6,7 @@ import dotenv from 'dotenv';
 import classRoutes from './routes/classRoutes';
 import aiRoutes from './routes/aiRoutes';
 import bookingRoutes from './routes/bookingRoutes';
+import courseRoutes from './routes/courseRoutes';
 
 dotenv.config();
 
@@ -45,6 +46,7 @@ app.get('/bookings/debug', (req, res) => {
 // Mount Routes
 app.use('/classes', classRoutes);
 app.use('/bookings', bookingRoutes);
+app.use('/courses', courseRoutes);
 app.use('/', aiRoutes);
 
 // Catch-all for debugging 404s

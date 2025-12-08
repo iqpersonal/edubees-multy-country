@@ -109,5 +109,19 @@
           "type": "String"
         }
       }
+    },
+    "courseDetails": "Course Details",
+    "courseLevel": "Level",
+    "courseCurriculum": "Curriculum",
+    "coursePrice": "Price",
+    "courseTutor": "Tutor",
+    "enrollNow": "Enroll Now",
+    "errorLoadingCourse": "Error loading course: {error}",
+    "@errorLoadingCourse": {
+      "placeholders": {
+        "error": {
+          "type": "String"
+        }
+      }
     }
 }

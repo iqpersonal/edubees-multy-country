@@ -20,11 +20,17 @@
 **/web/build/
 **/web/.env
 **/web/.env.local
+**/backend/.env
+**/backend/dist/
 **/functions/lib/
 **/functions/node_modules/
+**/functions/.env
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
+
+# Service Account Keys (Security)
+**/serviceAccountKey.json
 
 # Firebase
 .firebase/

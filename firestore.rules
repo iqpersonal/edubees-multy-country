@@ -93,6 +93,12 @@ service cloud.firestore {
       allow write: if isSuperAdmin();
     }
     
+    // Courses Collection
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
     // Default deny
     match /{document=**} {
       allow read, write: if false;

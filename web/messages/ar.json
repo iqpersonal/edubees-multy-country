@@ -14,7 +14,8 @@
             "signup": "إنشاء حساب",
             "logout": "تسجيل خروج",
             "guest": "زائر",
-            "user": "مستخدم"
+            "user": "مستخدم",
+            "dashboard": "لوحة التحكم"
         },
         "hero": {
             "badge": "المنصة الأولى للمناهج الخليجية",
@@ -76,6 +77,24 @@
             "title": "حدث خطأ ما!",
             "desc": "حدث خطأ غير متوقع.",
             "retryButton": "المحاولة مرة أخرى"
+        },
+        "CourseDetails": {
+            "error": "خطأ: {error}",
+            "notFound": "الدورة غير موجودة",
+            "aboutCourse": "عن الدورة",
+            "noDescription": "لا يوجد وصف متاح.",
+            "curriculum": "المنهج",
+            "tutor": "المعلم",
+            "enrollNow": "سجل الآن",
+            "moneyBack": "ضمان استرجاع الأموال لمدة 30 يوم",
+            "perCourse": "للدورة",
+            "includes": "تشمل هذه الدورة:",
+            "courseContent": "محتوى الدورة",
+            "features": {
+                "certificates": "شهادة إتمام",
+                "materials": "وصول مدى الحياة",
+                "expertSupport": "دعم مباشر من المعلم"
+            }
         }
     }
 }

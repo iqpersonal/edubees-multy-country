@@ -27,6 +27,22 @@ class TutorHomeScreen extends ConsumerWidget {
           SliverToBoxAdapter(child: _buildStatsCarousel(context, l10n)),
           SliverToBoxAdapter(
             child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              child: ElevatedButton.icon(
+                onPressed: () => context.push('/create-course'),
+                icon: const Icon(Icons.add_circle_outline),
+                label: const Text("Create New Course"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0F172A),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.all(16),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

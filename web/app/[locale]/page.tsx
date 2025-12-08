@@ -1,113 +1,16 @@
 'use client';
 
 import Image from "next/image";
-import { BookOpen, Video, Award, ArrowLeft, User, Globe } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState, useTransition } from "react";
-import { auth } from "@/lib/firebase";
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { useTranslations, useLocale } from 'next-intl';
-import { useRouter, usePathname } from 'next/navigation';
+import { BookOpen, Video, Award, ArrowLeft } from "lucide-react";
+import { useTranslations } from 'next-intl';
+import Navbar from "@/components/layout/Navbar";
 
 export default function Home() {
     const t = useTranslations('HomePage');
-    const locale = useLocale();
-    const router = useRouter();
-    const pathname = usePathname();
-    const [isPending, startTransition] = useTransition();
-
-    const [user, setUser] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
-            setLoading(false);
-        });
-        return () => unsubscribe();
-    }, []);
-
-    const handleLogout = async () => {
-        await signOut(auth);
-    };
-
-    const toggleLanguage = () => {
-        const newLocale = locale === 'en' ? 'ar' : 'en';
-        // Construct new path: replace /en with /ar or prepend /ar if missing (though middleware handles that).
-        const segments = pathname.split('/');
-        // segments[1] should be locale
-        if (segments[1] === 'en' || segments[1] === 'ar') {
-            segments[1] = newLocale;
-        } else {
-            segments.splice(1, 0, newLocale); // Prepend if missing (shouldn't happen with middleware)
-        }
-        const newPath = segments.join('/');
-        router.push(newPath);
-    };
 
     return (
         <main className="min-h-screen flex flex-col">
-            {/* Navbar */}
-            <nav className="w-full py-6 px-8 flex justify-between items-center bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
-                <div className="text-2xl font-bold text-primary flex items-center gap-2">
-                    <div className="relative w-10 h-10">
-                        <Image
-                            src="/logo.png"
-                            alt="Talimi Logo"
-                            fill
-                            className="object-contain"
-                        />
-                    </div>
-                    <span>{t('welcome')}</span>
-                </div>
-                <div className="hidden md:flex gap-8 font-medium text-slate-600">
-                    <Link href={`/${locale}/tutors`} className="hover:text-primary transition">{t('nav.findTutors')}</Link>
-                    <a href="#" className="hover:text-primary transition">{t('nav.courses')}</a>
-                    <a href="#" className="hover:text-primary transition">{t('nav.qudratPrep')}</a>
-                    <Link href={`/${locale}/become-tutor`} className="hover:text-primary transition">{t('nav.becomeTutor')}</Link>
-                </div>
-                <div className="flex gap-4 items-center">
-                    <button
-                        onClick={toggleLanguage}
-                        className="p-2 rounded-full hover:bg-slate-100 transition text-slate-600 flex items-center gap-1"
-                    >
-                        <Globe className="w-5 h-5" />
-                        <span className="text-sm font-semibold uppercase">{locale}</span>
-                    </button>
-
-                    {loading ? (
-                        <div className="w-8 h-8 rounded-full bg-slate-100 animate-pulse"></div>
-                    ) : user ? (
-                        <div className="flex items-center gap-4">
-                            <Link href={`/${locale}/dashboard`} className="flex items-center gap-2 text-slate-700 font-medium hover:text-primary transition">
-                                <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary">
-                                    <User className="w-4 h-4" />
-                                </div>
-                                <span className="hidden sm:inline">{user.isAnonymous ? t('nav.guest') : user.phoneNumber || t('nav.user')}</span>
-                            </Link>
-                            <button
-                                onClick={handleLogout}
-                                className="px-4 py-2 text-sm rounded-full border border-slate-200 hover:bg-slate-50 transition"
-                            >
-                                {t('nav.logout')}
-                            </button>
-                        </div>
-                    ) : (
-                        <>
-                            <Link href={`/${locale}/login`}>
-                                <button className="px-6 py-2 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition">
-                                    {t('nav.login')}
-                                </button>
-                            </Link>
-                            <Link href={`/${locale}/login`}>
-                                <button className="px-6 py-2 rounded-full bg-primary text-white hover:bg-primary-dark transition shadow-lg shadow-primary/30">
-                                    {t('nav.signup')}
-                                </button>
-                            </Link>
-                        </>
-                    )}
-                </div>
-            </nav>
+            <Navbar />
 
             {/* Hero Section */}
             <section className="flex-1 flex flex-col md:flex-row items-center justify-center px-8 py-20 bg-gradient-to-br from-slate-50 to-slate-100 relative overflow-hidden">

@@ -637,6 +637,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error loading profile: {error}'**
   String errorLoadingProfile(String error);
+
+  /// No description provided for @courseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Details'**
+  String get courseDetails;
+
+  /// No description provided for @courseLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get courseLevel;
+
+  /// No description provided for @courseCurriculum.
+  ///
+  /// In en, this message translates to:
+  /// **'Curriculum'**
+  String get courseCurriculum;
+
+  /// No description provided for @coursePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get coursePrice;
+
+  /// No description provided for @courseTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get courseTutor;
+
+  /// No description provided for @enrollNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Enroll Now'**
+  String get enrollNow;
+
+  /// No description provided for @errorLoadingCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading course: {error}'**
+  String errorLoadingCourse(String error);
 }
 
 class _AppLocalizationsDelegate

@@ -38,8 +38,8 @@ export const authMiddleware = async (req: AuthRequest, res: Response, next: Next
         };
 
         next();
-    } catch (error) {
-        console.error('Error verifying auth token:', error);
+    } catch (error: any) {
+        console.error('Error verifying auth token:', error.message);
         return res.status(403).json({ error: 'Unauthorized: Invalid token' });
     }
 };

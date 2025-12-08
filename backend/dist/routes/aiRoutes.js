@@ -16,7 +16,7 @@ const express_1 = __importDefault(require("express"));
 const aiHomework_1 = require("../services/aiHomework");
 const router = express_1.default.Router();
 const aiService = new aiHomework_1.AiHomeworkService();
-router.get('/generate-quiz', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.get('/generate-quiz', (req, res, next) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { subject, difficulty } = req.query;
         if (!subject) {
@@ -27,11 +27,10 @@ router.get('/generate-quiz', (req, res) => __awaiter(void 0, void 0, void 0, fun
         res.json(quiz);
     }
     catch (error) {
-        console.error('Quiz generation error:', error);
-        res.status(500).json({ error: error.message });
+        next(error); // Pass to error handler
     }
 }));
-router.post('/analyze-pdf', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+router.post('/analyze-pdf', (req, res, next) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { fileUrl, type } = req.body;
         if (!fileUrl || !type) {
@@ -42,8 +41,7 @@ router.post('/analyze-pdf', (req, res) => __awaiter(void 0, void 0, void 0, func
         res.json(result);
     }
     catch (error) {
-        console.error('PDF analysis error:', error);
-        res.status(500).json({ error: error.message });
+        next(error); // Pass to error handler
     }
 }));
 exports.default = router;

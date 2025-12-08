@@ -5,7 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { Mic, MicOff, Video, VideoOff, PhoneOff, MessageSquare, Share, MoreVertical, Users, Send } from 'lucide-react';
 import Link from 'next/link';
 import { collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from 'firebase/firestore';
-import { db, auth } from '../../../lib/firebase';
+import { db, auth } from '@/lib/firebase';
 import {
     LocalUser,
     RemoteUser,

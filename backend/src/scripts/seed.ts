@@ -48,6 +48,22 @@ async function seedDatabase() {
             console.warn('seed_tutors.json not found');
         }
 
+        // Seed Courses
+        const coursesPath = path.join(dataDir, 'seed_courses.json');
+        if (fs.existsSync(coursesPath)) {
+            const courses = JSON.parse(fs.readFileSync(coursesPath, 'utf8'));
+            console.log(`Seeding ${courses.length} courses...`);
+            const batch = db.batch();
+            for (const course of courses) {
+                const ref = db.collection('courses').doc(course.id);
+                batch.set(ref, course);
+            }
+            await batch.commit();
+            console.log('Courses seeded successfully.');
+        } else {
+            console.warn('seed_courses.json not found');
+        }
+
         // Seed Bookings
         const bookingsPath = path.join(dataDir, 'seed_bookings.json');
         if (fs.existsSync(bookingsPath)) {

@@ -34,7 +34,7 @@ const authMiddleware = (req, res, next) => __awaiter(void 0, void 0, void 0, fun
         next();
     }
     catch (error) {
-        console.error('Error verifying auth token:', error);
+        console.error('Error verifying auth token:', error.message);
         return res.status(403).json({ error: 'Unauthorized: Invalid token' });
     }
 });

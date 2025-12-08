@@ -14,7 +14,8 @@
             "signup": "Sign Up",
             "logout": "Logout",
             "guest": "Guest",
-            "user": "User"
+            "user": "User",
+            "dashboard": "Dashboard"
         },
         "hero": {
             "badge": "#1 Platform for GCC Curriculum",
@@ -76,6 +77,24 @@
             "title": "Something went wrong!",
             "desc": "An unexpected error occurred.",
             "retryButton": "Try Again"
+        }
+    },
+    "CourseDetails": {
+        "error": "Error: {error}",
+        "notFound": "Course not found",
+        "aboutCourse": "About this Course",
+        "noDescription": "No description available.",
+        "curriculum": "Curriculum",
+        "tutor": "Instructor",
+        "enrollNow": "Enroll Now",
+        "moneyBack": "30-Day Money-Back Guarantee",
+        "perCourse": "per course",
+        "includes": "This course includes:",
+        "courseContent": "Course Content",
+        "features": {
+            "certificates": "Certificate of Completion",
+            "materials": "Full Lifetime Access",
+            "expertSupport": "Direct Tutor Support"
         }
     }
 }

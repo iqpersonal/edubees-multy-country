@@ -9,7 +9,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { collection, getDocs, query, where, doc, getDoc, updateDoc } from 'firebase/firestore';
-import { db, auth } from '../../lib/firebase';
+import { db, auth } from '@/lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 
 interface UserData {
@@ -146,8 +146,8 @@ export default function AdminPage() {
                             key={item.id}
                             onClick={() => setActiveTab(item.id as any)}
                             className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-200 group ${activeTab === item.id
-                                    ? 'bg-primary text-white shadow-lg shadow-primary/25'
-                                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                                : 'text-slate-400 hover:bg-slate-800 hover:text-white'
                                 }`}
                         >
                             <item.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -241,8 +241,8 @@ export default function AdminPage() {
                                                 </div>
                                             </div>
                                             <span className={`px-4 py-1.5 rounded-full text-xs font-bold capitalize border ${booking.status === 'confirmed' ? 'bg-green-50 text-green-600 border-green-100' :
-                                                    booking.status === 'pending' ? 'bg-yellow-50 text-yellow-600 border-yellow-100' :
-                                                        'bg-slate-50 text-slate-500 border-slate-100'
+                                                booking.status === 'pending' ? 'bg-yellow-50 text-yellow-600 border-yellow-100' :
+                                                    'bg-slate-50 text-slate-500 border-slate-100'
                                                 }`}>
                                                 {booking.status}
                                             </span>
@@ -300,8 +300,8 @@ export default function AdminPage() {
                                         </td>
                                         <td className="p-6">
                                             <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase border ${user.role === 'tutor' ? 'bg-purple-100 text-purple-700 border-purple-200' :
-                                                    user.role === 'school-admin' ? 'bg-red-100 text-red-700 border-red-200' :
-                                                        'bg-blue-100 text-blue-700 border-blue-200'
+                                                user.role === 'school-admin' ? 'bg-red-100 text-red-700 border-red-200' :
+                                                    'bg-blue-100 text-blue-700 border-blue-200'
                                                 }`}>
                                                 {user.role || 'student'}
                                             </span>

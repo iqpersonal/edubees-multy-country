@@ -2,8 +2,19 @@ import { firebaseAdmin } from '../config/firebase';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/user';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
-const REFRESH_SECRET = process.env.REFRESH_SECRET || 'dev-refresh-secret';
+const JWT_SECRET = process.env.JWT_SECRET || (() => {
+    if (process.env.NODE_ENV === 'production') {
+        throw new Error('JWT_SECRET must be set in production');
+    }
+    return 'dev-secret-only-for-development';
+})();
+
+const REFRESH_SECRET = process.env.REFRESH_SECRET || (() => {
+    if (process.env.NODE_ENV === 'production') {
+        throw new Error('REFRESH_SECRET must be set in production');
+    }
+    return 'dev-refresh-secret-only-for-development';
+})();
 
 export class AuthService {
   /**

@@ -4,7 +4,7 @@ import { AiHomeworkService } from '../services/aiHomework';
 const router = express.Router();
 const aiService = new AiHomeworkService();
 
-router.get('/generate-quiz', async (req, res) => {
+router.get('/generate-quiz', async (req, res, next) => {
     try {
         const { subject, difficulty } = req.query;
         if (!subject) {
@@ -15,12 +15,11 @@ router.get('/generate-quiz', async (req, res) => {
         const quiz = await aiService.generateQuiz(subject as string, difficulty as string);
         res.json(quiz);
     } catch (error: any) {
-        console.error('Quiz generation error:', error);
-        res.status(500).json({ error: error.message });
+        next(error); // Pass to error handler
     }
 });
 
-router.post('/analyze-pdf', async (req, res) => {
+router.post('/analyze-pdf', async (req, res, next) => {
     try {
         const { fileUrl, type } = req.body;
         if (!fileUrl || !type) {
@@ -31,8 +30,7 @@ router.post('/analyze-pdf', async (req, res) => {
         const result = await aiService.generateFromPDF(fileUrl, type);
         res.json(result);
     } catch (error: any) {
-        console.error('PDF analysis error:', error);
-        res.status(500).json({ error: error.message });
+        next(error); // Pass to error handler
     }
 });
 

@@ -18,8 +18,14 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    debugPrint("✅ Firebase initialized successfully");
   } catch (e) {
-    print("Firebase initialization failed (Expected if not configured): $e");
+    debugPrint("⚠️  Firebase initialization failed: $e");
+    // In production, you might want to show an error screen or retry
+    if (const bool.fromEnvironment('dart.vm.product')) {
+      // Production mode - Firebase must be configured
+      throw Exception('Firebase initialization failed. Please configure Firebase.');
+    }
   }
 
   runApp(const ProviderScope(child: TalimiApp()));

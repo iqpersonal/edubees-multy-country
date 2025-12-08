@@ -31,5 +31,21 @@
         "rating": 4.8,
         "verified": true,
         "availability": []
+    },
+    {
+        "id": "tutor_003",
+        "phoneNumber": "+971501111111",
+        "role": "tutor",
+        "name": "Ms. Farah Ali",
+        "bio": "Physics expert with a passion for IGCSE curriculum.",
+        "subjects": [
+            "Physics",
+            "Science"
+        ],
+        "hourlyRate": 180,
+        "currency": "AED",
+        "rating": 4.7,
+        "verified": true,
+        "availability": []
     }
 ]

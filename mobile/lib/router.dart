@@ -7,6 +7,8 @@ import 'package:talimi_mobile/screens/join_class_screen.dart';
 import 'package:talimi_mobile/features/home/presentation/booking_screen.dart';
 import 'package:talimi_mobile/features/home/presentation/tutor_availability_screen.dart';
 import 'package:talimi_mobile/features/home/presentation/tutor_profile_screen.dart';
+import 'package:talimi_mobile/features/courses/presentation/course_details_screen.dart';
+import 'package:talimi_mobile/features/courses/presentation/create_course_screen.dart';
 
 final goRouter = GoRouter(
   initialLocation: '/',
@@ -49,6 +51,17 @@ final goRouter = GoRouter(
         final extra = state.extra as Map<String, dynamic>? ?? {};
         return BookingScreen(tutorId: tutorId, tutorName: extra['tutorName'] ?? 'Tutor');
       },
+    ),
+    GoRoute(
+      path: '/course/:courseId',
+      builder: (context, state) {
+        final courseId = state.pathParameters['courseId']!;
+        return CourseDetailsScreen(courseId: courseId);
+      },
+    ),
+    GoRoute(
+      path: '/create-course',
+      builder: (context, state) => const CreateCourseScreen(),
     ),
   ],
 );

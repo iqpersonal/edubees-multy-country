@@ -289,4 +289,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String errorLoadingProfile(String error) {
     return 'خطأ في تحميل الملف الشخصي: $error';
   }
+
+  @override
+  String get courseDetails => 'Course Details';
+
+  @override
+  String get courseLevel => 'Level';
+
+  @override
+  String get courseCurriculum => 'Curriculum';
+
+  @override
+  String get coursePrice => 'Price';
+
+  @override
+  String get courseTutor => 'Tutor';
+
+  @override
+  String get enrollNow => 'Enroll Now';
+
+  @override
+  String errorLoadingCourse(String error) {
+    return 'Error loading course: $error';
+  }
 }

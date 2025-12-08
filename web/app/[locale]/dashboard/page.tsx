@@ -238,6 +238,14 @@ export default function DashboardPage() {
                                     </span>
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
                                 </Link>
+                                {userData?.role === 'tutor' && (
+                                    <Link href="/dashboard/tutors/courses/create" className="block w-full p-3 bg-teal-50 rounded-xl text-teal-700 hover:bg-teal-100 transition flex items-center justify-between group border border-teal-100">
+                                        <span className="font-bold flex items-center gap-2">
+                                            <BookOpen className="w-4 h-4" /> Create Course
+                                        </span>
+                                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                                    </Link>
+                                )}
                             </div>
                         </div>
 
