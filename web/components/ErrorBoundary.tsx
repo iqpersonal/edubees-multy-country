@@ -23,7 +23,10 @@ export class ErrorBoundary extends Component<Props, State> {
     }
 
     componentDidCatch(error: Error, errorInfo: any) {
-        console.error('Error caught by boundary:', error, errorInfo);
+        // In development, log to console
+        if (process.env.NODE_ENV === 'development') {
+            console.error('Error caught by boundary:', error, errorInfo);
+        }
         
         // TODO: Send to error tracking service (Sentry, etc.)
         // logErrorToService(error, errorInfo);

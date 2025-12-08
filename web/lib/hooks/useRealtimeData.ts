@@ -50,7 +50,9 @@ export function useRealtimeBookings() {
                 setError(null);
             },
             (err) => {
-                console.error('Error listening to bookings:', err);
+                if (process.env.NODE_ENV === 'development') {
+                    console.error('Error listening to bookings:', err);
+                }
                 setError(err as Error);
                 setLoading(false);
             }
@@ -84,7 +86,9 @@ export function useRealtimeCourses() {
                 setError(null);
             },
             (err) => {
-                console.error('Error listening to courses:', err);
+                if (process.env.NODE_ENV === 'development') {
+                    console.error('Error listening to courses:', err);
+                }
                 setError(err as Error);
                 setLoading(false);
             }
@@ -120,7 +124,9 @@ export function useRealtimeTutors() {
                 setError(null);
             },
             (err) => {
-                console.error('Error listening to tutors:', err);
+                if (process.env.NODE_ENV === 'development') {
+                    console.error('Error listening to tutors:', err);
+                }
                 setError(err as Error);
                 setLoading(false);
             }

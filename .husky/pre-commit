@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Check for potential secrets in staged files
+echo "🔍 Checking for sensitive data..."
+
+# Patterns to check
+SECRETS_PATTERNS=(
+  "API_KEY.*=.*['\"][^'\"]+['\"]"
+  "SECRET.*=.*['\"][^'\"]+['\"]"
+  "PASSWORD.*=.*['\"][^'\"]+['\"]"
+  "serviceAccountKey"
+  "firebase.*apiKey.*:.*['\"][^'\"]+['\"]"
+  "sk_live_"
+  "pk_live_"
+)
+
+# Get staged files
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+for file in $STAGED_FILES; do
+  for pattern in "${SECRETS_PATTERNS[@]}"; do
+    if grep -qE "$pattern" "$file" 2>/dev/null; then
+      echo "❌ ERROR: Potential secret found in $file"
+      echo "   Pattern matched: $pattern"
+      echo ""
+      echo "   Please remove secrets before committing!"
+      echo "   Use environment variables instead."
+      exit 1
+    fi
+  done
+done
+
+echo "✅ No secrets detected"
+exit 0

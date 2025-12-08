@@ -1,4 +1,5 @@
 import { db } from '@/lib/firebase';
+import { logger } from '@/lib/utils/logger';
 import { 
     collection, 
     addDoc, 
@@ -63,7 +64,7 @@ export async function submitReview(review: Omit<Review, 'id' | 'createdAt'>): Pr
 
         return docRef.id;
     } catch (error) {
-        console.error('Error submitting review:', error);
+        logger.error('Error submitting review', error);
         throw error;
     }
 }
@@ -97,7 +98,7 @@ export async function getTutorReviews(
 
         return reviews;
     } catch (error) {
-        console.error('Error fetching reviews:', error);
+        logger.error('Error fetching reviews', error);
         throw error;
     }
 }
@@ -140,7 +141,7 @@ export async function getTutorReviewStats(tutorId: string): Promise<ReviewStats>
             ratingDistribution: distribution
         };
     } catch (error) {
-        console.error('Error fetching review stats:', error);
+        logger.error('Error fetching review stats', error);
         throw error;
     }
 }
@@ -158,7 +159,7 @@ async function updateTutorRating(tutorId: string): Promise<void> {
             totalReviews: stats.totalReviews
         });
     } catch (error) {
-        console.error('Error updating tutor rating:', error);
+        logger.error('Error updating tutor rating', error);
         throw error;
     }
 }
@@ -180,7 +181,7 @@ export async function hasUserReviewedTutor(
         const querySnapshot = await getDocs(q);
         return !querySnapshot.empty;
     } catch (error) {
-        console.error('Error checking review status:', error);
+        logger.error('Error checking review status', error);
         return false;
     }
 }

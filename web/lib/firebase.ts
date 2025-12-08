@@ -26,8 +26,10 @@ if (process.env.NODE_ENV === 'development') {
     
     const missing = requiredVars.filter(varName => !process.env[varName]);
     if (missing.length > 0) {
-        console.error('Missing Firebase configuration:', missing.join(', '));
-        console.error('Please check your .env.local file');
+        if (process.env.NODE_ENV === 'development') {
+            console.error('Missing Firebase configuration:', missing.join(', '));
+            console.error('Please check your .env.local file');
+        }
     }
 }
 
