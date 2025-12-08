@@ -4,14 +4,32 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBKkygRusgr6Xk-SMboDPPxExpKoNOVlS4",
-    authDomain: "talimi-fb960.firebaseapp.com",
-    projectId: "talimi-fb960",
-    storageBucket: "talimi-fb960.firebasestorage.app",
-    messagingSenderId: "889206457686",
-    appId: "1:889206457686:web:0a983c52cad0a5bd5242f7",
-    measurementId: "G-7Z7477P791"
+    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+    measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
+
+// Validate configuration in development
+if (process.env.NODE_ENV === 'development') {
+    const requiredVars = [
+        'NEXT_PUBLIC_FIREBASE_API_KEY',
+        'NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN',
+        'NEXT_PUBLIC_FIREBASE_PROJECT_ID',
+        'NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET',
+        'NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
+        'NEXT_PUBLIC_FIREBASE_APP_ID'
+    ];
+    
+    const missing = requiredVars.filter(varName => !process.env[varName]);
+    if (missing.length > 0) {
+        console.error('Missing Firebase configuration:', missing.join(', '));
+        console.error('Please check your .env.local file');
+    }
+}
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();

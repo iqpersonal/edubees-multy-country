@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { Metadata } from 'next';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
@@ -45,9 +46,11 @@ export default async function RootLayout({
     return (
         <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
             <body className={`${inter.variable} ${ibmPlexSansArabic.variable} font-sans bg-slate-50 text-slate-900`} suppressHydrationWarning>
-                <NextIntlClientProvider messages={messages}>
-                    {children}
-                </NextIntlClientProvider>
+                <ErrorBoundary>
+                    <NextIntlClientProvider messages={messages}>
+                        {children}
+                    </NextIntlClientProvider>
+                </ErrorBoundary>
             </body>
         </html>
     );

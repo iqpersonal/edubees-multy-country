@@ -22,6 +22,7 @@
         "next-intl": "^4.5.8",
         "react": "^18",
         "react-dom": "^18",
+        "react-firebase-hooks": "^5.1.1",
         "tailwind-merge": "^2.2.0"
     },
     "devDependencies": {

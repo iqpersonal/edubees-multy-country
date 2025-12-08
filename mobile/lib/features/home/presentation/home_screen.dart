@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:talimi_mobile/features/home/data/tutor_repository.dart';
 import 'package:talimi_mobile/core/theme/app_theme.dart';
+import 'package:talimi_mobile/core/widgets/skeleton_loader.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -66,7 +67,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final tutorsAsync = ref.watch(tutorListProvider);
 
     return tutorsAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const ListSkeleton(count: 8),
       error: (err, stack) => Center(child: Text('Error: $err')),
       data: (tutors) {
         if (tutors.isEmpty) {

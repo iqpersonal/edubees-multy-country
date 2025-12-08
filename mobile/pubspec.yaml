@@ -37,6 +37,7 @@ dependencies:
   agora_rtc_engine: ^6.3.0
   permission_handler: ^11.1.0
   shared_preferences: ^2.5.3
+  firebase_messaging: ^15.2.10
 
 dev_dependencies:
   flutter_test:

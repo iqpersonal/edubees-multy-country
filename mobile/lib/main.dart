@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:talimi_mobile/router.dart';
 import 'package:talimi_mobile/core/theme/app_theme.dart';
+import 'package:talimi_mobile/core/services/push_notification_service.dart';
 import 'firebase_options.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:talimi_mobile/l10n/app_localizations.dart';
@@ -19,6 +21,12 @@ void main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
     debugPrint("✅ Firebase initialized successfully");
+    
+    // Set up background message handler
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    
+    // Initialize push notifications
+    await PushNotificationService().initialize();
   } catch (e) {
     debugPrint("⚠️  Firebase initialization failed: $e");
     // In production, you might want to show an error screen or retry

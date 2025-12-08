@@ -60,10 +60,10 @@ export default function Home() {
                     <div className="relative w-[350px] h-[700px] bg-slate-900 rounded-[3rem] border-8 border-slate-900 shadow-2xl overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-full bg-white flex flex-col relative">
                             <Image
-                                src="/mobile-app-mockup.png"
+                                src="/mobile-app-mockup.svg"
                                 alt="Talimi App Interface"
                                 fill
-                                className="object-cover"
+                                className="object-contain"
                                 priority
                             />
                             {/* Floating Elements */}

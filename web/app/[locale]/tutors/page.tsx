@@ -5,6 +5,7 @@ import { db } from '@/lib/firebase';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { ArrowLeft, Star, MapPin, BookOpen } from 'lucide-react';
 import Link from 'next/link';
+import { ListSkeleton } from '@/components/Skeletons';
 
 interface Tutor {
     id: string;
@@ -78,9 +79,7 @@ export default function TutorsPage() {
                 </div>
 
                 {loading ? (
-                    <div className="flex justify-center items-center h-64">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-                    </div>
+                    <ListSkeleton count={6} type="tutor" />
                 ) : error ? (
                     <div className="bg-red-50 text-red-600 p-4 rounded-xl border border-red-100">
                         {error}

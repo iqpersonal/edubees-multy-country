@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import { useTranslations, useLocale } from 'next-intl';
 import { Award, BookOpen, Clock, Users, ArrowRight } from 'lucide-react';
+import { ListSkeleton } from '@/components/Skeletons';
 
 interface Course {
     id: string;
