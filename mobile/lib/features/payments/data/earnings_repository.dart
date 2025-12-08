@@ -1,7 +1,6 @@
-import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
 import '../models/earnings_model.dart';
 
 class EarningsRepository {
@@ -89,24 +88,25 @@ class EarningsRepository {
     final token = await user.getIdToken();
 
     try {
-      final response = await http.post(
-        Uri.parse('$baseUrl/v1/payments/tutor/request-payout'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: jsonEncode({
+      final dio = Dio();
+      final response = await dio.post(
+        '$baseUrl/v1/payments/tutor/request-payout',
+        data: {
           'amount': amount,
           'currency': currency,
-        }),
+        },
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+          },
+        ),
       );
 
-      if (response.statusCode == 201) {
-        final data = jsonDecode(response.body);
+      if (response.statusCode == 201 || response.statusCode == 200) {
+        final data = response.data;
         return data['payoutId'] ?? 'payout_created';
       } else {
-        final error = jsonDecode(response.body);
-        throw Exception(error['error'] ?? 'Failed to request payout');
+        throw Exception('Failed to request payout');
       }
     } catch (e) {
       throw Exception('Failed to request payout: $e');
@@ -126,23 +126,24 @@ class EarningsRepository {
     final token = await user.getIdToken();
 
     try {
-      final response = await http.put(
-        Uri.parse('$baseUrl/v1/payments/tutor/bank-details'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: jsonEncode({
+      final dio = Dio();
+      final response = await dio.put(
+        '$baseUrl/v1/payments/tutor/bank-details',
+        data: {
           'iban': iban,
           'accountHolder': accountHolder,
           'bankName': bankName,
           'country': country,
-        }),
+        },
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+          },
+        ),
       );
 
       if (response.statusCode != 200) {
-        final error = jsonDecode(response.body);
-        throw Exception(error['error'] ?? 'Failed to update bank details');
+        throw Exception('Failed to update bank details');
       }
     } catch (e) {
       throw Exception('Failed to update bank details: $e');

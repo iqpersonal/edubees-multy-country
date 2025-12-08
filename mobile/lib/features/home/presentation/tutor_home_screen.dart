@@ -290,67 +290,6 @@ class TutorHomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatsCarousel(BuildContext context, AppLocalizations l10n) {
-    // Mock Stats for now - fetch real later
-    final stats = [
-      {'title': l10n.totalEarnings, 'value': '\$1,250', 'icon': Icons.attach_money, 'color': Colors.green},
-      {'title': l10n.statStudents, 'value': '12', 'icon': Icons.people, 'color': Colors.blue},
-      {'title': l10n.hoursTaught, 'value': '48h', 'icon': Icons.access_time, 'color': Colors.purple},
-      {'title': l10n.statRating, 'value': '4.9', 'icon': Icons.star, 'color': Colors.orange},
-    ];
-
-    return SizedBox(
-      height: 120,
-      child: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        scrollDirection: Axis.horizontal,
-        itemCount: stats.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
-        itemBuilder: (context, index) {
-          final stat = stats[index];
-          // Use dynamic type casting to handle Color specifically
-          // Since Material Colors are actually MaterialColor or Color, treat as dynamic first
-          // then cast. OR use dynamic map.
-          final color = stat['color'] as dynamic; 
-
-          return Container(
-            width: 140,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.03),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Icon(stat['icon'] as IconData, color: color, size: 20),
-                    // Small mock trend
-                    if (index == 0) // Only for earnings
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                        decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(4)),
-                        child: Text("+12%", style: TextStyle(fontSize: 10, color: Colors.green.shade700, fontWeight: FontWeight.bold)),
-                      )
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-      ],
-    );
-  }
-
   Widget _buildBookingsList(String uid, AppLocalizations l10n) {
     return StreamBuilder<QuerySnapshot>(
       stream: FirebaseFirestore.instance

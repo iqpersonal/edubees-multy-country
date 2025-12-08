@@ -4,7 +4,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:talimi_mobile/core/theme/app_theme.dart';
-import 'package:talimi_mobile/l10n/app_localizations.dart';
 import '../models/earnings_model.dart';
 import '../data/earnings_repository.dart';
 
@@ -87,7 +86,6 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen>
       );
     }
 
-    final l10n = AppLocalizations.of(context)!;
     final summary = _summary;
 
     return Scaffold(
@@ -912,7 +910,7 @@ class _RequestPayoutDialogState extends State<_RequestPayoutDialog> {
 
     if (amount < 100) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Minimum payout is 100 ${widget.currency}')),
+        SnackBar(content: Text('Minimum payout is 100 ${widget.currency}')),
       );
       return;
     }
