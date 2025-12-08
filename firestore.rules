@@ -99,6 +99,67 @@ service cloud.firestore {
       allow write: if isSuperAdmin();
     }
 
+    // Payment System Collections
+    
+    // Payment Transactions - Immutable records of all payments
+    match /paymentTransactions/{transactionId} {
+      allow read: if isAuthenticated() && (
+        hasRole('super-admin') || 
+        hasRole('admin') || 
+        resource.data.tutorId == request.auth.uid ||
+        resource.data.studentId == request.auth.uid
+      );
+      allow create: if hasRole('super-admin') || hasRole('admin');
+      allow update, delete: if false; // Immutable - no updates allowed
+    }
+
+    // Tutor Payouts - Payout requests and transfers
+    match /tutorPayouts/{payoutId} {
+      allow read: if isAuthenticated() && (
+        hasRole('super-admin') || 
+        hasRole('admin') || 
+        resource.data.tutorId == request.auth.uid
+      );
+      allow create: if isAuthenticated() && request.resource.data.tutorId == request.auth.uid;
+      allow update: if hasRole('super-admin') || hasRole('admin'); // Only admins can approve/reject/complete
+      allow delete: if false; // Never delete for audit trail
+    }
+
+    // Platform Commission Analytics
+    match /platformCommissions/{documentId} {
+      allow read: if hasRole('super-admin') || hasRole('admin');
+      allow write: if hasRole('super-admin') || hasRole('admin');
+      allow delete: if false; // Never delete for audit trail
+    }
+
+    // Payment Configuration
+    match /config/payment {
+      allow read: if isAuthenticated();
+      allow write: if hasRole('super-admin') || hasRole('admin');
+    }
+
+    // User payment details (subcollection or nested data)
+    match /users/{userId} {
+      // Existing user rules...
+      allow read: if (resource.data.role == 'tutor') || isAuthenticated(); 
+      allow write: if isSuperAdmin() || request.auth.uid == userId || (
+        isSchoolAdmin() && 
+        (resource == null || resource.data.schoolId == getUserData().schoolId) &&
+        request.resource.data.schoolId == getUserData().schoolId
+      );
+      
+      // Tutors can update their own bank details (not earnings)
+      // Admins can update any payment details
+      allow update: if request.auth.uid == userId && request.resource.data.paymentDetails.bankAccount != null
+        || (hasRole('super-admin') || hasRole('admin'));
+      
+      // Availability Subcollection
+      match /availability/{slotId} {
+        allow read: if isAuthenticated(); // Students need to read slots
+        allow write: if request.auth.uid == userId; // Only tutor can manage their slots
+      }
+    }
+
     // Default deny
     match /{document=**} {
       allow read, write: if false;

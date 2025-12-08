@@ -7,6 +7,7 @@ import rateLimit from 'express-rate-limit';
 import classRoutes from './routes/classRoutes';
 import courseRoutes from './routes/courseRoutes';
 import aiRoutes from './routes/aiRoutes';
+import paymentRoutes from './routes/payment.routes';
 import { logger } from './middleware/logger';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 
@@ -66,6 +67,7 @@ app.get('/', (req, res) => {
 app.use('/api/v1/classes', classRoutes);
 app.use('/api/v1/courses', courseRoutes);
 app.use('/api/v1/ai', aiRoutes);
+app.use('/api/v1/payments', paymentRoutes);
 
 // Legacy routes (for backward compatibility - can be removed later)
 app.use('/classes', classRoutes);
