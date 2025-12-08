@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talimi_mobile/core/theme/app_theme.dart';
-import 'package:talimi_mobile/l10n/app_localizations.dart';
 import 'package:talimi_mobile/features/courses/models/course.dart';
 
 class CoursesListScreen extends ConsumerStatefulWidget {
@@ -87,11 +86,9 @@ class _CoursesListScreenState extends ConsumerState<CoursesListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.courses ?? 'Courses'),
+        title: const Text('Courses'),
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
