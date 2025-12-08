@@ -9,6 +9,8 @@ import 'package:talimi_mobile/features/home/presentation/tutor_availability_scre
 import 'package:talimi_mobile/features/home/presentation/tutor_profile_screen.dart';
 import 'package:talimi_mobile/features/courses/presentation/course_details_screen.dart';
 import 'package:talimi_mobile/features/courses/presentation/create_course_screen.dart';
+import 'package:talimi_mobile/features/courses/presentation/courses_list_screen.dart';
+import 'package:talimi_mobile/features/tutors/public_tutors_list_screen.dart';
 
 final goRouter = GoRouter(
   initialLocation: '/',
@@ -62,6 +64,21 @@ final goRouter = GoRouter(
     GoRoute(
       path: '/create-course',
       builder: (context, state) => const CreateCourseScreen(),
+    ),
+    GoRoute(
+      path: '/courses',
+      builder: (context, state) => const CoursesListScreen(),
+    ),
+    GoRoute(
+      path: '/tutors',
+      builder: (context, state) => const PublicTutorsListScreen(),
+    ),
+    GoRoute(
+      path: '/tutor/:tutorId',
+      builder: (context, state) {
+        final tutorId = state.pathParameters['tutorId']!;
+        return TutorProfileScreen(tutorId: tutorId);
+      },
     ),
   ],
 );

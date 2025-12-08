@@ -118,18 +118,28 @@ class LandingScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     ElevatedButton.icon(
-                      onPressed: () => context.go('/home'), // Direct access for now
-                      icon: const Icon(Icons.arrow_back, size: 18), // Rotated arrow workaround
-                      label: Text(l10n.bookFreeTrial),
+                      onPressed: () => context.push('/login'),
+                      icon: const Icon(Icons.login, size: 18),
+                      label: Text(l10n.login),
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
                     OutlinedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.play_circle_outline, size: 20),
-                      label: Text(l10n.watchDemo),
+                      onPressed: () => context.push('/tutors'),
+                      icon: const Icon(Icons.person, size: 18),
+                      label: Text(l10n.findTutor ?? 'Find a Tutor'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        backgroundColor: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/courses'),
+                      icon: const Icon(Icons.school, size: 18),
+                      label: const Text('Explore Courses'),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         backgroundColor: Colors.white,
