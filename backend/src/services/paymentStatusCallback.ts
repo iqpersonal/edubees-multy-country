@@ -134,6 +134,10 @@ async function sendToWebhook(
     const RETRY_DELAY_MS = 2000;
 
     try {
+        // Create AbortController for timeout (10 seconds)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+
         const response = await fetch(webhookUrl, {
             method: 'POST',
             headers: {
@@ -143,8 +147,11 @@ async function sendToWebhook(
                 'X-Talimi-Event-Type': callback.eventType
             },
             body: JSON.stringify(callback),
-            timeout: 10000
+            signal: controller.signal
         });
+
+        // Clear timeout on successful response
+        clearTimeout(timeoutId);
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);

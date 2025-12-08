@@ -356,7 +356,7 @@ export async function listFailedOperations(
     status?: 'pending' | 'retrying' | 'failed' | 'recovered'
 ): Promise<FailedOperation[]> {
     try {
-        let query = db.collection('failedOperations').query;
+        let query: any = db.collection('failedOperations');
 
         if (operationType) {
             query = query.where('operationType', '==', operationType);
@@ -368,7 +368,7 @@ export async function listFailedOperations(
 
         const snapshot = await query.orderBy('createdAt', 'desc').limit(100).get();
 
-        return snapshot.docs.map(doc => doc.data() as FailedOperation);
+        return snapshot.docs.map((doc: any) => doc.data() as FailedOperation);
     } catch (error: any) {
         logger.error('Failed to list failed operations', {
             error: error.message,

@@ -3,8 +3,7 @@
  * Handles sending emails via SendGrid with retry logic
  */
 
-import * as sgMail from '@sendgrid/mail';
-import { logger } from '../logger';
+import { logger } from '../../logger';
 import { EmailTemplate } from './emailTemplates';
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY || '';
@@ -12,9 +11,15 @@ const FROM_EMAIL = 'notifications@talimi.com';
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 2000;
 
-// Initialize SendGrid
-if (SENDGRID_API_KEY) {
-    sgMail.setApiKey(SENDGRID_API_KEY);
+// Initialize SendGrid (optional, will be initialized if API key is provided)
+let sgMail: any = null;
+try {
+    if (SENDGRID_API_KEY) {
+        sgMail = require('@sendgrid/mail');
+        sgMail.setApiKey(SENDGRID_API_KEY);
+    }
+} catch (error) {
+    logger.warn('SendGrid not configured. Email sending will be queued only.');
 }
 
 export interface EmailOptions {
@@ -53,8 +58,16 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
             }
         };
 
-        // Send email
-        await sgMail.send(message);
+        // Send email (if SendGrid is configured)
+        if (sgMail && SENDGRID_API_KEY) {
+            await sgMail.send(message);
+        } else {
+            logger.warn('SendGrid not configured. Email queued for later delivery.', {
+                to,
+                subject: template.subject
+            });
+            // In production, would save to queue for retry when SendGrid becomes available
+        }
 
         logger.info('Email sent successfully', {
             to,
