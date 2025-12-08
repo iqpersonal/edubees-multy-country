@@ -3,13 +3,14 @@ import { FilterOptions } from '@/components/SearchFilters';
 export interface Tutor {
     id: string;
     name: string;
-    email: string;
+    email?: string;
+    bio?: string;
     subjects: string[];
     curriculum?: string[];
     hourlyRate?: number;
+    currency?: string;
     rating?: number;
     verified?: boolean;
-    bio?: string;
     expertise?: string[];
 }
 

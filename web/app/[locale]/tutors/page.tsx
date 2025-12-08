@@ -12,12 +12,13 @@ import { filterAndSearchTutors } from '@/lib/utils/filterTutors';
 interface Tutor {
     id: string;
     name: string;
-    bio: string;
+    email?: string;
+    bio?: string;
     subjects: string[];
-    hourlyRate: number;
-    currency: string;
-    rating: number;
-    verified: boolean;
+    hourlyRate?: number;
+    currency?: string;
+    rating?: number;
+    verified?: boolean;
     curriculum?: string[];
     expertise?: string[];
 }
