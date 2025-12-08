@@ -74,7 +74,7 @@ class PushNotificationService {
     
     // Navigate based on notification data
     final String? type = message.data['type'];
-    final String? id = message.data['id'];
+    final String? id = message.data['id']; // Used in switch cases below
     
     switch (type) {
       case 'booking':

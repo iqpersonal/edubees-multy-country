@@ -123,5 +123,8 @@
           "type": "String"
         }
       }
-    }
+    },
+    "pleaseLoginFirst": "Please login first to enroll",
+    "enrollmentSuccess": "Successfully enrolled in course!",
+    "enrollmentError": "Enrollment failed. Please try again."
 }

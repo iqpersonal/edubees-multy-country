@@ -1,0 +1,8 @@
+# Android Signing Configuration
+# DO NOT COMMIT THIS FILE TO GIT!
+# Add to .gitignore
+
+storeFile=release-keystore.jks
+storePassword=YOUR_STORE_PASSWORD_HERE
+keyAlias=YOUR_KEY_ALIAS_HERE
+keyPassword=YOUR_KEY_PASSWORD_HERE

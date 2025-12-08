@@ -216,7 +216,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingFailed => 'Booking Failed';
 
   @override
-  String get pleaseLoginFirst => 'Please login first';
+  String get pleaseLoginFirst => 'Please login first to enroll';
 
   @override
   String get myAvailability => 'My Availability';
@@ -311,4 +311,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String errorLoadingCourse(String error) {
     return 'Error loading course: $error';
   }
+
+  @override
+  String get enrollmentSuccess => 'Successfully enrolled in course!';
+
+  @override
+  String get enrollmentError => 'Enrollment failed. Please try again.';
 }

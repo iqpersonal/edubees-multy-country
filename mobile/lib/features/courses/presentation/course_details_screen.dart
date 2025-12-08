@@ -166,7 +166,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       if (user == null) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.pleaseLoginFirst ?? 'Please login first')),
+            SnackBar(content: Text(l10n.pleaseLoginFirst)),
           );
           context.go('/login');
         }
@@ -185,7 +185,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.enrollmentSuccess ?? 'Successfully enrolled!'),
+            content: Text(l10n.enrollmentSuccess),
             backgroundColor: Colors.green,
           ),
         );
@@ -196,7 +196,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${l10n.enrollmentError ?? 'Enrollment failed'}: ${e.toString()}'),
+            content: Text('${l10n.enrollmentError}: ${e.toString()}'),
             backgroundColor: Colors.red,
           ),
         );

@@ -32,5 +32,11 @@ ui-debug.log*
 # Service Account Keys (Security)
 **/serviceAccountKey.json
 
+# Android Signing Keys (CRITICAL - Never commit!)
+**/key.properties
+**/release-keystore.jks
+**/*.keystore
+**/*.jks
+
 # Firebase
 .firebase/

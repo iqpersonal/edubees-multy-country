@@ -109,5 +109,8 @@
           "type": "String"
         }
       }
-    }
+    },
+    "pleaseLoginFirst": "الرجاء تسجيل الدخول أولاً للتسجيل",
+    "enrollmentSuccess": "تم التسجيل في الدورة بنجاح!",
+    "enrollmentError": "فشل التسجيل. يرجى المحاولة مرة أخرى."
 }

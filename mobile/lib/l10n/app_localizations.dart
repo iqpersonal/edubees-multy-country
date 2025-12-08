@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseLoginFirst.
   ///
   /// In en, this message translates to:
-  /// **'Please login first'**
+  /// **'Please login first to enroll'**
   String get pleaseLoginFirst;
 
   /// No description provided for @myAvailability.
@@ -679,6 +679,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error loading course: {error}'**
   String errorLoadingCourse(String error);
+
+  /// No description provided for @enrollmentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully enrolled in course!'**
+  String get enrollmentSuccess;
+
+  /// No description provided for @enrollmentError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollment failed. Please try again.'**
+  String get enrollmentError;
 }
 
 class _AppLocalizationsDelegate
