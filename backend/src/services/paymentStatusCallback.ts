@@ -68,7 +68,8 @@ export async function publishToSubscribers(
         // TODO: Integrate with Firebase Cloud Pub/Sub or Socket.io for real-time updates
         // For now, we store events in Firestore which clients can listen to
 
-        const eventKey = `${callback.entityType}/${callback.entityId}`;
+        // Use a safe document ID (don't use "/" as it's interpreted as path separator)
+        const eventKey = `${callback.entityType}_${callback.entityId}`;
         
         // Store in a 'recent_events' collection for quick queries
         await db.collection('recentPaymentEvents').doc(eventKey).set(callback, { merge: true });

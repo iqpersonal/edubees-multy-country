@@ -148,7 +148,7 @@ export async function queueEmail(
 ): Promise<string> {
     try {
         // Store in Firebase Firestore for async processing
-        const db = require('../config/firebase').firebaseAdmin.firestore();
+        const db = require('../../config/firebase').firebaseAdmin.firestore();
         const emailQueueRef = db.collection('emailQueue').doc();
 
         await emailQueueRef.set({
