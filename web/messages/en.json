@@ -1,0 +1,81 @@
+{
+    "Metadata": {
+        "title": "Talimi | Excellence in GCC Education",
+        "description": "Premium online tuition for Saudi National Curriculum, IGCSE, and Qudrat."
+    },
+    "HomePage": {
+        "welcome": "Welcome to Talimi",
+        "nav": {
+            "findTutors": "Find Tutors",
+            "courses": "Courses",
+            "qudratPrep": "Qudrat Prep",
+            "becomeTutor": "Become a Tutor",
+            "login": "Log In",
+            "signup": "Sign Up",
+            "logout": "Logout",
+            "guest": "Guest",
+            "user": "User"
+        },
+        "hero": {
+            "badge": "#1 Platform for GCC Curriculum",
+            "titleStart": "Master Your",
+            "titleHighlight": "Future",
+            "description": "Expert tutoring for Saudi National Curriculum, IGCSE, Qudrat, and Tahseeli. Connect with verified tutors and achieve your dream score.",
+            "bookTrial": "Book a Free Trial",
+            "watchDemo": "Watch Demo",
+            "students": "Students",
+            "tutors": "Tutors",
+            "rating": "Rating",
+            "mockup": {
+                "qudratScore": "Qudrat Score"
+            }
+        },
+        "features": {
+            "title": "Why Choose Talimi?",
+            "subtitle": "Everything you need to excel in your studies.",
+            "verifiedTutors": {
+                "title": "Verified Tutors",
+                "desc": "Every tutor is vetted for subject expertise and teaching quality."
+            },
+            "interactiveClasses": {
+                "title": "Live Interactive Classes",
+                "desc": "HD video, whiteboard, and instant chat for seamless learning."
+            },
+            "homeworkHelper": {
+                "title": "AI Homework Helper",
+                "desc": "Stuck on a problem? Snap a photo and get instant step-by-step help."
+            }
+        }
+    },
+    "Auth": {
+        "loginTitle": "Welcome Back",
+        "loginSubtitle": "Sign in with your email",
+        "emailLabel": "Email Address",
+        "emailPlaceholder": "name@example.com",
+        "passwordLabel": "Password",
+        "passwordPlaceholder": "••••••••",
+        "signInButton": "Sign In",
+        "signingInButton": "Signing in...",
+        "noAccount": "Don't have an account?",
+        "signUpLink": "Sign Up",
+        "backToHome": "Back to Home",
+        "errors": {
+            "invalidCredential": "Invalid email or password.",
+            "userNotFound": "No user found with this email.",
+            "wrongPassword": "Incorrect password.",
+            "generic": "Failed to sign in. Please try again."
+        }
+    },
+    "Errors": {
+        "notFound": {
+            "title": "Page Not Found",
+            "desc": "Sorry, we couldn't find the page you're looking for.",
+            "backButton": "Back to Home"
+        },
+        "general": {
+            "title": "Something went wrong!",
+            "desc": "An unexpected error occurred.",
+            "retryButton": "Try Again"
+        }
+    }
+}

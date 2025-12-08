@@ -23,7 +23,7 @@ const config: Config = {
             },
             fontFamily: {
                 sans: ['var(--font-inter)', 'sans-serif'],
-                arabic: ['var(--font-noto-sans-arabic)', 'sans-serif'],
+                arabic: ['var(--font-ibm-plex-arabic)', 'sans-serif'],
             },
         },
     },

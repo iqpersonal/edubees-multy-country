@@ -7,8 +7,10 @@ import { useRouter } from 'next/navigation';
 import { Mail, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 import Image from "next/image";
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 export default function LoginPage() {
+    const t = useTranslations('Auth');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
@@ -40,13 +42,13 @@ export default function LoginPage() {
         } catch (err: any) {
             console.error("Login Error:", err);
             if (err.code === 'auth/invalid-credential') {
-                setError("Invalid email or password.");
+                setError(t('errors.invalidCredential'));
             } else if (err.code === 'auth/user-not-found') {
-                setError("No user found with this email.");
+                setError(t('errors.userNotFound'));
             } else if (err.code === 'auth/wrong-password') {
-                setError("Incorrect password.");
+                setError(t('errors.wrongPassword'));
             } else {
-                setError("Failed to sign in. Please try again.");
+                setError(t('errors.generic'));
             }
         } finally {
             setLoading(false);
@@ -65,8 +67,8 @@ export default function LoginPage() {
                             className="object-contain"
                         />
                     </div>
-                    <h1 className="text-2xl font-bold text-slate-900">Welcome Back</h1>
-                    <p className="text-slate-500">Sign in with your email</p>
+                    <h1 className="text-2xl font-bold text-slate-900">{t('loginTitle')}</h1>
+                    <p className="text-slate-500">{t('loginSubtitle')}</p>
                 </div>
 
                 {error && (
@@ -77,7 +79,7 @@ export default function LoginPage() {
 
                 <form onSubmit={handleLogin} className="space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">{t('emailLabel')}</label>
                         <div className="relative">
                             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                             <input
@@ -86,13 +88,13 @@ export default function LoginPage() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
-                                placeholder="name@example.com"
+                                placeholder={t('emailPlaceholder')}
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">{t('passwordLabel')}</label>
                         <div className="relative">
                             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                             <input
@@ -101,7 +103,7 @@ export default function LoginPage() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
-                                placeholder="••••••••"
+                                placeholder={t('passwordPlaceholder')}
                             />
                         </div>
                     </div>
@@ -111,18 +113,18 @@ export default function LoginPage() {
                         disabled={loading}
                         className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary-dark transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-primary/20 mt-2"
                     >
-                        {loading ? 'Signing in...' : 'Sign In'}
-                        {!loading && <ArrowRight className="w-5 h-5" />}
+                        {loading ? t('signingInButton') : t('signInButton')}
+                        {!loading && <ArrowRight className="w-5 h-5 rtl:rotate-180" />}
                     </button>
                 </form>
 
                 <div className="mt-8 text-center space-y-4">
                     <p className="text-sm text-slate-500">
-                        Don't have an account?{' '}
-                        <Link href="/signup" className="font-bold text-primary hover:text-primary-dark">Sign Up</Link>
+                        {t('noAccount')}{' '}
+                        <Link href="/signup" className="font-bold text-primary hover:text-primary-dark">{t('signUpLink')}</Link>
                     </p>
                     <Link href="/" className="text-sm text-slate-400 hover:text-slate-600 flex items-center justify-center gap-1 transition">
-                        <ArrowLeft className="w-4 h-4" /> Back to Home
+                        <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t('backToHome')}
                     </Link>
                 </div>
             </div>

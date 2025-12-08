@@ -110,11 +110,7 @@ export default function DashboardPage() {
                             Admin Panel
                         </Link>
                     )}
-                    {userData?.role === 'tutor' && (
-                        <Link href="/tutor-dashboard" className="hidden md:block text-slate-600 font-medium hover:text-primary transition">
-                            Switch to Tutor View
-                        </Link>
-                    )}
+
                     <div className="flex items-center gap-3 pl-4 border-l border-slate-100">
                         <div className="text-right hidden md:block">
                             <div className="text-sm font-bold text-slate-900">{user?.displayName || userData?.name || 'Student'}</div>
