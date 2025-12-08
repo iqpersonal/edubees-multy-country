@@ -6,6 +6,8 @@ import { collection, getDocs, query, where } from 'firebase/firestore';
 import { ArrowLeft, Star, MapPin, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { ListSkeleton } from '@/components/Skeletons';
+import SearchFilters, { FilterOptions } from '@/components/SearchFilters';
+import { filterAndSearchTutors } from '@/lib/utils/filterTutors';
 
 interface Tutor {
     id: string;
@@ -16,12 +18,23 @@ interface Tutor {
     currency: string;
     rating: number;
     verified: boolean;
+    curriculum?: string[];
+    expertise?: string[];
 }
 
 export default function TutorsPage() {
     const [tutors, setTutors] = useState<Tutor[]>([]);
+    const [filteredTutors, setFilteredTutors] = useState<Tutor[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [filters, setFilters] = useState<FilterOptions>({
+        subjects: [],
+        minRating: 0,
+        maxPrice: 1000,
+        verified: false,
+        curriculum: [],
+    });
 
     useEffect(() => {
         async function fetchTutors() {
@@ -46,6 +59,7 @@ export default function TutorsPage() {
                 });
 
                 setTutors(fetchedTutors);
+                setFilteredTutors(fetchedTutors);
             } catch (err) {
                 console.error("Error fetching tutors:", err);
                 setError("Failed to load tutors. Please try again later.");
@@ -56,6 +70,20 @@ export default function TutorsPage() {
 
         fetchTutors();
     }, []);
+
+    // Apply filters and search
+    useEffect(() => {
+        const filtered = filterAndSearchTutors(tutors, searchQuery, filters);
+        setFilteredTutors(filtered);
+    }, [tutors, searchQuery, filters]);
+
+    const handleSearch = (query: string) => {
+        setSearchQuery(query);
+    };
+
+    const handleFilter = (newFilters: FilterOptions) => {
+        setFilters(newFilters);
+    };
 
     return (
         <main className="min-h-screen bg-slate-50">
@@ -78,6 +106,8 @@ export default function TutorsPage() {
                     <p className="text-slate-600 mt-2">Browse our verified tutors for Saudi National Curriculum and IGCSE.</p>
                 </div>
 
+                <SearchFilters onSearch={handleSearch} onFilter={handleFilter} />
+
                 {loading ? (
                     <ListSkeleton count={6} type="tutor" />
                 ) : error ? (
@@ -88,9 +118,18 @@ export default function TutorsPage() {
                     <div className="text-center py-20 text-slate-500">
                         No tutors found at the moment. Check back soon!
                     </div>
+                ) : filteredTutors.length === 0 ? (
+                    <div className="text-center py-20 text-slate-500">
+                        <p className="text-lg font-semibold mb-2">No tutors match your search criteria</p>
+                        <p className="text-sm">Try adjusting your filters or search query</p>
+                    </div>
                 ) : (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {tutors.map((tutor) => (
+                    <>
+                        <div className="mb-4 text-sm text-slate-600">
+                            Showing {filteredTutors.length} of {tutors.length} tutors
+                        </div>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {filteredTutors.map((tutor) => (
                             <div key={tutor.id} className="bg-white rounded-2xl p-6 border border-slate-100 hover:shadow-lg transition group">
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex items-center gap-3">
@@ -139,7 +178,8 @@ export default function TutorsPage() {
                                 </div>
                             </div>
                         ))}
-                    </div>
+                        </div>
+                    </>
                 )}
             </div>
         </main>
