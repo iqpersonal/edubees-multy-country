@@ -36,6 +36,7 @@ dependencies:
   # RTC
   agora_rtc_engine: ^6.3.0
   permission_handler: ^11.1.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:

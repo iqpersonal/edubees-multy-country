@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:talimi_mobile/core/theme/app_theme.dart';
 import 'package:talimi_mobile/features/courses/models/course.dart';
@@ -16,6 +17,7 @@ class CourseDetailsScreen extends StatefulWidget {
 
 class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
   bool _isLoading = true;
+  bool _isEnrolling = false;
   Course? _course;
   String? _error;
 
@@ -125,24 +127,85 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
-                  // TODO: Implement enrollment logic
-                },
+                onPressed: _isEnrolling ? null : () => _handleEnrollment(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primaryColor,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  disabledBackgroundColor: Colors.grey.shade300,
                 ),
-                child: Text(
-                  l10n.enrollNow,
-                  style: const TextStyle(fontSize: 18, color: Colors.white),
-                ),
+                child: _isEnrolling
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        ),
+                      )
+                    : Text(
+                        l10n.enrollNow,
+                        style: const TextStyle(fontSize: 18, color: Colors.white),
+                      ),
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _handleEnrollment(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    
+    setState(() => _isEnrolling = true);
+    
+    try {
+      // Get current user ID (from Firebase Auth)
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.pleaseLoginFirst ?? 'Please login first')),
+          );
+          context.go('/login');
+        }
+        return;
+      }
+
+      // Create enrollment document
+      await FirebaseFirestore.instance.collection('enrollments').add({
+        'courseId': widget.courseId,
+        'userId': user.uid,
+        'enrolledAt': FieldValue.serverTimestamp(),
+        'status': 'active',
+        'progress': 0,
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.enrollmentSuccess ?? 'Successfully enrolled!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        // Optionally navigate to course content or dashboard
+        // context.go('/dashboard/courses');
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${l10n.enrollmentError ?? 'Enrollment failed'}: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isEnrolling = false);
+      }
+    }
   }
 
   Widget _buildInfoRow(BuildContext context, String label, String value) {

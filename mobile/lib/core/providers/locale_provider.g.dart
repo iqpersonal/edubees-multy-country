@@ -6,7 +6,7 @@ part of 'locale_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$localeNotifierHash() => r'bf73cea509692693b3fda90c67c707c7e5e390fe';
+String _$localeNotifierHash() => r'22bb3f770de1a4e0ef190fea7524c0012161d1c0';
 
 /// See also [LocaleNotifier].
 @ProviderFor(LocaleNotifier)
