@@ -132,10 +132,10 @@ export default function TutorPaymentsPage() {
         .map(doc => ({
           id: doc.id,
           ...doc.data()
-        }))
+        } as PaymentTransaction))
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
         .slice(0, 10); // Last 10 transactions
-      setTransactions(txns as PaymentTransaction[]);
+      setTransactions(txns);
     } catch (error) {
       console.error('Error loading transactions:', error);
     }
@@ -152,9 +152,9 @@ export default function TutorPaymentsPage() {
         .map(doc => ({
           id: doc.id,
           ...doc.data()
-        }))
+        } as TutorPayout))
         .sort((a, b) => new Date(b.requestedAt).getTime() - new Date(a.requestedAt).getTime());
-      setPayouts(payoutList as TutorPayout[]);
+      setPayouts(payoutList);
     } catch (error) {
       console.error('Error loading payouts:', error);
     }

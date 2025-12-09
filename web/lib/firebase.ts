@@ -1,7 +1,7 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
-import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
+import { getFirestore, Firestore } from "firebase/firestore";
+import { getAuth, Auth } from "firebase/auth";
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -23,7 +23,7 @@ if (process.env.NODE_ENV === 'development') {
         'NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
         'NEXT_PUBLIC_FIREBASE_APP_ID'
     ];
-    
+
     const missing = requiredVars.filter(varName => !process.env[varName]);
     if (missing.length > 0) {
         if (process.env.NODE_ENV === 'development') {
@@ -35,8 +35,16 @@ if (process.env.NODE_ENV === 'development') {
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
-const auth = getAuth(app);
+
+let db: Firestore;
+let auth: Auth;
+
+try {
+    db = getFirestore(app);
+    auth = getAuth(app);
+} catch (error) {
+    console.error("Firebase initialization error:", error);
+}
 
 let analytics;
 if (typeof window !== 'undefined') {

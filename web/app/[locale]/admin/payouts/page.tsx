@@ -93,8 +93,8 @@ export default function AdminPayoutsPage() {
       );
       const snapshot = await getDocs(q);
       const payoutList = await Promise.all(
-        snapshot.docs.map(async (doc) => {
-          const data = doc.data() as TutorPayout;
+        snapshot.docs.map(async (payoutDoc) => {
+          const data = payoutDoc.data() as TutorPayout;
           // Get tutor info
           const tutorDoc = await getDoc(doc(db, 'users', data.tutorId));
           if (tutorDoc.exists()) {
@@ -102,8 +102,8 @@ export default function AdminPayoutsPage() {
             data.tutorEmail = tutorDoc.data().email;
           }
           return {
-            id: doc.id,
-            ...data
+            ...data,
+            id: payoutDoc.id
           };
         })
       );

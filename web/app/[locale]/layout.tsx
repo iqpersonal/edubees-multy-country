@@ -6,6 +6,8 @@ import "./globals.css";
 import { Metadata } from 'next';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import QueryProvider from '@/lib/providers/QueryProvider';
+// Force Next.js to trace the i18n directory
+import '@/i18n/request';
 
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
