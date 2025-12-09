@@ -58,15 +58,14 @@ export default function Home() {
                 <div className="md:w-1/2 mt-12 md:mt-0 relative z-10 flex justify-center">
                     {/* Mockup Placeholder */}
                     <div className="relative w-[350px] h-[700px] bg-slate-900 rounded-[3rem] border-8 border-slate-900 shadow-2xl overflow-hidden">
-                        <div className="absolute top-0 left-0 w-full h-full bg-white flex flex-col relative">
-                            <Image
-                                src="/mobile-app-mockup.svg"
-                                alt="Talimi App Interface"
-                                fill
-                                className="object-contain"
-                                priority
-                            />
-                            {/* Floating Elements */}
+                        <Image
+                            src="/mobile-app-mockup.png"
+                            alt="Talimi App Interface"
+                            fill
+                            className="object-cover"
+                            priority
+                        />
+                        {/* Floating Elements */}
                             <div className="absolute top-20 -left-12 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 animate-bounce duration-[3000ms] z-10">
                                 <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
                                     <Award className="w-6 h-6" />
@@ -76,7 +75,6 @@ export default function Home() {
                                     <p className="font-bold text-slate-800">98/100</p>
                                 </div>
                             </div>
-                        </div>
                     </div>
                 </div>
             </section>
