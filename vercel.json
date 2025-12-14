@@ -1,9 +1,5 @@
 ﻿{
-    "framework":  "nextjs",
-    "buildCommand":  "cd web \u0026\u0026 npm run build",
-    "projectSettings":  {
-                            "rootDirectory":  "web"
-                        },
-    "devCommand":  "cd web \u0026\u0026 npm run dev",
-    "installCommand":  "npm install"
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "framework": "nextjs"
 }
