@@ -1,100 +1,157 @@
-{
-    "Metadata": {
-        "title": "Talimi | Excellence in GCC Education",
-        "description": "Premium online tuition for Saudi National Curriculum, IGCSE, and Qudrat."
-    },
-    "HomePage": {
-        "welcome": "Welcome to Talimi",
-        "nav": {
-            "findTutors": "Find Tutors",
-            "courses": "Courses",
-            "qudratPrep": "Qudrat Prep",
-            "becomeTutor": "Become a Tutor",
-            "login": "Log In",
-            "signup": "Sign Up",
-            "logout": "Logout",
-            "guest": "Guest",
-            "user": "User",
-            "dashboard": "Dashboard"
-        },
-        "hero": {
-            "badge": "#1 Platform for GCC Curriculum",
-            "titleStart": "Master Your",
-            "titleHighlight": "Future",
-            "description": "Expert tutoring for Saudi National Curriculum, IGCSE, Qudrat, and Tahseeli. Connect with verified tutors and achieve your dream score.",
-            "bookTrial": "Book a Free Trial",
-            "watchDemo": "Watch Demo",
-            "students": "Students",
-            "tutors": "Tutors",
-            "rating": "Rating",
-            "mockup": {
-                "qudratScore": "Qudrat Score"
-            }
-        },
-        "features": {
-            "title": "Why Choose Talimi?",
-            "subtitle": "Everything you need to excel in your studies.",
-            "verifiedTutors": {
-                "title": "Verified Tutors",
-                "desc": "Every tutor is vetted for subject expertise and teaching quality."
-            },
-            "interactiveClasses": {
-                "title": "Live Interactive Classes",
-                "desc": "HD video, whiteboard, and instant chat for seamless learning."
-            },
-            "homeworkHelper": {
-                "title": "AI Homework Helper",
-                "desc": "Stuck on a problem? Snap a photo and get instant step-by-step help."
-            }
-        }
-    },
-    "Auth": {
-        "loginTitle": "Welcome Back",
-        "loginSubtitle": "Sign in with your email",
-        "emailLabel": "Email Address",
-        "emailPlaceholder": "name@example.com",
-        "passwordLabel": "Password",
-        "passwordPlaceholder": "••••••••",
-        "signInButton": "Sign In",
-        "signingInButton": "Signing in...",
-        "noAccount": "Don't have an account?",
-        "signUpLink": "Sign Up",
-        "backToHome": "Back to Home",
-        "errors": {
-            "invalidCredential": "Invalid email or password.",
-            "userNotFound": "No user found with this email.",
-            "wrongPassword": "Incorrect password.",
-            "generic": "Failed to sign in. Please try again."
-        }
-    },
-    "Errors": {
-        "notFound": {
-            "title": "Page Not Found",
-            "desc": "Sorry, we couldn't find the page you're looking for.",
-            "backButton": "Back to Home"
-        },
-        "general": {
-            "title": "Something went wrong!",
-            "desc": "An unexpected error occurred.",
-            "retryButton": "Try Again"
-        }
-    },
-    "CourseDetails": {
-        "error": "Error: {error}",
-        "notFound": "Course not found",
-        "aboutCourse": "About this Course",
-        "noDescription": "No description available.",
-        "curriculum": "Curriculum",
-        "tutor": "Instructor",
-        "enrollNow": "Enroll Now",
-        "moneyBack": "30-Day Money-Back Guarantee",
-        "perCourse": "per course",
-        "includes": "This course includes:",
-        "courseContent": "Course Content",
-        "features": {
-            "certificates": "Certificate of Completion",
-            "materials": "Full Lifetime Access",
-            "expertSupport": "Direct Tutor Support"
-        }
-    }
+﻿{
+    "Errors":  {
+                   "notFound":  {
+                                    "title":  "Page Not Found",
+                                    "desc":  "Sorry, we couldn\u0027t find the page you\u0027re looking for.",
+                                    "backButton":  "Back to Home"
+                                },
+                   "general":  {
+                                   "title":  "Something went wrong!",
+                                   "retryButton":  "Try Again",
+                                   "desc":  "An unexpected error occurred."
+                               }
+               },
+    "HomePage":  {
+                     "hero":  {
+                                  "titleHighlight":  "Future",
+                                  "description":  "Expert tutoring for Saudi National Curriculum, IGCSE, Qudrat, and Tahseeli. Connect with verified tutors and achieve your dream score.",
+                                  "students":  "Students",
+                                  "titleStart":  "Master Your",
+                                  "rating":  "Rating",
+                                  "bookTrial":  "Book a Free Trial",
+                                  "tutors":  "Tutors",
+                                  "badge":  "#1 Platform for GCC Curriculum",
+                                  "mockup":  {
+                                                 "qudratScore":  "Qudrat Score"
+                                             },
+                                  "watchDemo":  "Watch Demo"
+                              },
+                     "welcome":  "Welcome to Talimi",
+                     "features":  {
+                                      "homeworkHelper":  {
+                                                             "desc":  "Stuck on a problem? Snap a photo and get instant step-by-step help.",
+                                                             "title":  "AI Homework Helper"
+                                                         },
+                                      "title":  "Why Choose Talimi?",
+                                      "interactiveClasses":  {
+                                                                 "desc":  "HD video, whiteboard, and instant chat for seamless learning.",
+                                                                 "title":  "Live Interactive Classes"
+                                                             },
+                                      "verifiedTutors":  {
+                                                             "desc":  "Every tutor is vetted for subject expertise and teaching quality.",
+                                                             "title":  "Verified Tutors"
+                                                         },
+                                      "subtitle":  "Everything you need to excel in your studies."
+                                  },
+                     "nav":  {
+                                 "findTutors":  "Find Tutors",
+                                 "becomeTutor":  "Become a Tutor",
+                                 "signup":  "Sign Up",
+                                 "qudratPrep":  "Qudrat Prep",
+                                 "guest":  "Guest",
+                                 "courses":  "Courses",
+                                 "logout":  "Logout",
+                                 "login":  "Log In",
+                                 "dashboard":  "Dashboard",
+                                 "user":  "User"
+                             }
+                 },
+    "Metadata":  {
+                     "description":  "Premium online tuition for Saudi National Curriculum, IGCSE, and Qudrat.",
+                     "title":  "Talimi | Excellence in GCC Education"
+                 },
+    "tutors":  {
+                   "tryAdjustingFilters":  "Try adjusting your filters to find tutors",
+                   "resultsCount":  "{count} tutors available",
+                   "filters":  {
+                                   "minPrice":  "Minimum Price",
+                                   "allPreferences":  "All Preferences",
+                                   "allRatings":  "All Ratings",
+                                   "group":  "Group Sessions",
+                                   "sortBy":  "Sort by",
+                                   "both":  "Both",
+                                   "years":  "years",
+                                   "reset":  "Reset",
+                                   "minRating":  "Minimum Rating",
+                                   "individual":  "Individual Sessions",
+                                   "title":  "Filters",
+                                   "maxPrice":  "Maximum Price",
+                                   "languages":  "Languages",
+                                   "teachingPreference":  "Teaching Preference",
+                                   "searchPlaceholder":  "Enter tutor name or keywords",
+                                   "search":  "Search by name or bio",
+                                   "priceRange":  "Hourly Rate Range",
+                                   "curriculum":  "Curriculum",
+                                   "sortHighestRated":  "Highest Rated",
+                                   "minExperience":  "Minimum Experience",
+                                   "sortMostExperience":  "Most Experience",
+                                   "sortLowestPrice":  "Lowest Price",
+                                   "sortPopular":  "Most Popular"
+                               },
+                   "subtitle":  "Browse and hire qualified tutors for personalized learning",
+                   "noTutorsFound":  "No tutors found",
+                   "showingCount":  "Showing {current} of {total} tutors",
+                   "error":  "An error occurred",
+                   "detail":  {
+                                  "whatsapp":  "Message on WhatsApp",
+                                  "pricing":  "Pricing",
+                                  "bookSession":  "Book a Session",
+                                  "sessionRate":  "Session Rate",
+                                  "error":  "Tutor Not Found",
+                                  "availability":  "Availability",
+                                  "backToTutors":  "Back to Tutors",
+                                  "years":  "years",
+                                  "certifications":  "Certifications \u0026 Qualifications",
+                                  "bookHourly":  "Book Hourly Session",
+                                  "similarTutors":  "Similar Tutors",
+                                  "noReviews":  "No reviews yet",
+                                  "studentReviews":  "Student Reviews",
+                                  "experience":  "Experience",
+                                  "languages":  "Languages",
+                                  "students":  "Students",
+                                  "subjects":  "Subjects \u0026 Curriculums",
+                                  "teachingPreferences":  "Teaching Preferences",
+                                  "hourlyRate":  "Hourly Rate",
+                                  "reviews":  "reviews"
+                              },
+                   "loadMore":  "Load More",
+                   "title":  "Find Your Perfect Tutor"
+               },
+    "CourseDetails":  {
+                          "notFound":  "Course not found",
+                          "tutor":  "Instructor",
+                          "courseContent":  "Course Content",
+                          "enrollNow":  "Enroll Now",
+                          "curriculum":  "Curriculum",
+                          "error":  "Error: {error}",
+                          "includes":  "This course includes:",
+                          "features":  {
+                                           "certificates":  "Certificate of Completion",
+                                           "expertSupport":  "Direct Tutor Support",
+                                           "materials":  "Full Lifetime Access"
+                                       },
+                          "aboutCourse":  "About this Course",
+                          "noDescription":  "No description available.",
+                          "moneyBack":  "30-Day Money-Back Guarantee",
+                          "perCourse":  "per course"
+                      },
+    "Auth":  {
+                 "backToHome":  "Back to Home",
+                 "passwordLabel":  "Password",
+                 "emailPlaceholder":  "name@example.com",
+                 "emailLabel":  "Email Address",
+                 "signInButton":  "Sign In",
+                 "errors":  {
+                                "userNotFound":  "No user found with this email.",
+                                "generic":  "Failed to sign in. Please try again.",
+                                "wrongPassword":  "Incorrect password.",
+                                "invalidCredential":  "Invalid email or password."
+                            },
+                 "noAccount":  "Don\u0027t have an account?",
+                 "loginSubtitle":  "Sign in with your email",
+                 "passwordPlaceholder":  "",
+                 "loginTitle":  "Welcome Back",
+                 "signUpLink":  "Sign Up",
+                 "signingInButton":  "Signing in..."
+             }
 }

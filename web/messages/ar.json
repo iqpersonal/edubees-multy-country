@@ -1,100 +1,157 @@
-{
-    "Metadata": {
-        "title": "تعليمي | التميز في التعليم الخليجي",
-        "description": "دروس خصوصية مميزة للمنهج الوطني السعودي، IGCSE، والقدرات."
-    },
-    "HomePage": {
-        "welcome": "مرحباً بكم في تعليمي",
-        "nav": {
-            "findTutors": "ابحث عن معلمين",
-            "courses": "الدورات",
-            "qudratPrep": "تحضير القدرات",
-            "becomeTutor": "كن معلماً",
-            "login": "تسجيل الدخول",
-            "signup": "إنشاء حساب",
-            "logout": "تسجيل خروج",
-            "guest": "زائر",
-            "user": "مستخدم",
-            "dashboard": "لوحة التحكم"
-        },
-        "hero": {
-            "badge": "المنصة الأولى للمناهج الخليجية",
-            "titleStart": "اصنع",
-            "titleHighlight": "مستقبلك",
-            "description": "دروس خصوصية متخصصة للمنهج الوطني السعودي، IGCSE، القدرات، والتحصيلي. تواصل مع معلمين معتمدين وحقق الدرجة التي تحلم بها.",
-            "bookTrial": "احجز حصة تجريبية",
-            "watchDemo": "شاهد العرض",
-            "students": "طالب",
-            "tutors": "معلم",
-            "rating": "تقييم",
-            "mockup": {
-                "qudratScore": "درجة القدرات"
-            }
-        },
-        "features": {
-            "title": "لماذا تختار تعليمي؟",
-            "subtitle": "كل ما تحتاجه للتفوق في دراستك.",
-            "verifiedTutors": {
-                "title": "معلمون معتمدون",
-                "desc": "يتم فحص كل معلم للتأكد من خبرته في المادة وجودة تدريسه."
-            },
-            "interactiveClasses": {
-                "title": "حصص تفاعلية مباشرة",
-                "desc": "فيديو عالي الدقة، سبورة بيضاء، ودردشة فورية لتعلم سلس."
-            },
-            "homeworkHelper": {
-                "title": "المساعد الذكي للواجبات",
-                "desc": "عالقة في مسألة؟ التقط صورة واحصل على مساعدة فورية خطوة بخطوة."
-            }
-        }
-    },
-    "Auth": {
-        "loginTitle": "أهلاً بك مجدداً",
-        "loginSubtitle": "سجل دخولك باستخدام البريد الإلكتروني",
-        "emailLabel": "البريد الإلكتروني",
-        "emailPlaceholder": "name@example.com",
-        "passwordLabel": "كلمة المرور",
-        "passwordPlaceholder": "••••••••",
-        "signInButton": "تسجيل الدخول",
-        "signingInButton": "جاري التسجيل...",
-        "noAccount": "ليس لديك حساب؟",
-        "signUpLink": "أنشئ حساباً",
-        "backToHome": "العودة للرئيسية",
-        "errors": {
-            "invalidCredential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-            "userNotFound": "لم يتم العثور على حساب بهذا البريد.",
-            "wrongPassword": "كلمة المرور غير صحيحة.",
-            "generic": "فشل تسجيل الدخول. المحاولة مرة أخرى."
-        }
-    },
-    "Errors": {
-        "notFound": {
-            "title": "الصفحة غير موجودة",
-            "desc": "عذراً، لم نستطع العثور على الصفحة التي تبحث عنها.",
-            "backButton": "العودة للرئيسية"
-        },
-        "general": {
-            "title": "حدث خطأ ما!",
-            "desc": "حدث خطأ غير متوقع.",
-            "retryButton": "المحاولة مرة أخرى"
-        },
-        "CourseDetails": {
-            "error": "خطأ: {error}",
-            "notFound": "الدورة غير موجودة",
-            "aboutCourse": "عن الدورة",
-            "noDescription": "لا يوجد وصف متاح.",
-            "curriculum": "المنهج",
-            "tutor": "المعلم",
-            "enrollNow": "سجل الآن",
-            "moneyBack": "ضمان استرجاع الأموال لمدة 30 يوم",
-            "perCourse": "للدورة",
-            "includes": "تشمل هذه الدورة:",
-            "courseContent": "محتوى الدورة",
-            "features": {
-                "certificates": "شهادة إتمام",
-                "materials": "وصول مدى الحياة",
-                "expertSupport": "دعم مباشر من المعلم"
-            }
-        }
-    }
+﻿{
+    "HomePage":  {
+                     "hero":  {
+                                  "titleHighlight":  "مستقبلك",
+                                  "description":  "دروس خصوصية متخصصة للمنهج الوطني السعودي IGCSE القدرات والتحصيلي. تواصل مع معلمين معتمدين وحقق الدرجة التي تحلم بها.",
+                                  "students":  "طالب",
+                                  "titleStart":  "اصنع",
+                                  "rating":  "تقييم",
+                                  "bookTrial":  "احجز حصة تجريبية",
+                                  "tutors":  "معلم",
+                                  "badge":  "المنصة الأولى للمناهج الخليجية",
+                                  "mockup":  {
+                                                 "qudratScore":  "درجة القدرات"
+                                             },
+                                  "watchDemo":  "شاهد العرض"
+                              },
+                     "welcome":  "مرحبا بكم في تعليمي",
+                     "features":  {
+                                      "homeworkHelper":  {
+                                                             "desc":  "عالقة في مسألة التقط صورة واحصل على مساعدة فورية خطوة بخطوة.",
+                                                             "title":  "المساعد الذكي للواجبات"
+                                                         },
+                                      "title":  "لماذا تختار تعليمي",
+                                      "interactiveClasses":  {
+                                                                 "desc":  "فيديو عالي الدقة سبورة بيضاء ودردشة فورية لتعلم سلس.",
+                                                                 "title":  "حصص تفاعلية مباشرة"
+                                                             },
+                                      "verifiedTutors":  {
+                                                             "desc":  "يتم فحص كل معلم للتأكد من خبرته في المادة وجودة تدريسه.",
+                                                             "title":  "معلمون معتمدون"
+                                                         },
+                                      "subtitle":  "كل ما تحتاجه للتفوق في دراستك."
+                                  },
+                     "nav":  {
+                                 "findTutors":  "ابحث عن معلمين",
+                                 "becomeTutor":  "كن معلما",
+                                 "signup":  "إنشاء حساب",
+                                 "qudratPrep":  "تحضير القدرات",
+                                 "guest":  "زائر",
+                                 "courses":  "الدورات",
+                                 "logout":  "تسجيل خروج",
+                                 "login":  "تسجيل الدخول",
+                                 "dashboard":  "لوحة التحكم",
+                                 "user":  "مستخدم"
+                             }
+                 },
+    "Auth":  {
+                 "backToHome":  "العودة للرئيسية",
+                 "passwordLabel":  "كلمة المرور",
+                 "emailPlaceholder":  "name@example.com",
+                 "emailLabel":  "البريد الإلكتروني",
+                 "signInButton":  "تسجيل الدخول",
+                 "errors":  {
+                                "userNotFound":  "لم يتم العثور على حساب بهذا البريد.",
+                                "generic":  "فشل تسجيل الدخول. المحاولة مرة أخرى.",
+                                "wrongPassword":  "كلمة المرور غير صحيحة.",
+                                "invalidCredential":  "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+                            },
+                 "noAccount":  "ليس لديك حساب",
+                 "loginSubtitle":  "سجل دخولك باستخدام البريد الإلكتروني",
+                 "passwordPlaceholder":  "",
+                 "loginTitle":  "أهلا بك مجددا",
+                 "signUpLink":  "أنشئ حسابا",
+                 "signingInButton":  "جاري التسجيل..."
+             },
+    "Errors":  {
+                   "CourseDetails":  {
+                                         "notFound":  "الدورة غير موجودة",
+                                         "tutor":  "المعلم",
+                                         "courseContent":  "محتوى الدورة",
+                                         "enrollNow":  "سجل الآن",
+                                         "curriculum":  "المنهج",
+                                         "error":  "خطأ: {error}",
+                                         "includes":  "تشمل هذه الدورة:",
+                                         "features":  {
+                                                          "certificates":  "شهادة إتمام",
+                                                          "expertSupport":  "دعم مباشر من المعلم",
+                                                          "materials":  "وصول مدى الحياة"
+                                                      },
+                                         "aboutCourse":  "عن الدورة",
+                                         "noDescription":  "لا يوجد وصف متاح.",
+                                         "moneyBack":  "ضمان استرجاع الأموال لمدة 30 يوم",
+                                         "perCourse":  "للدورة"
+                                     },
+                   "notFound":  {
+                                    "title":  "الصفحة غير موجودة",
+                                    "desc":  "عذرا لم نستطع العثور على الصفحة التي تبحث عنها.",
+                                    "backButton":  "العودة للرئيسية"
+                                },
+                   "general":  {
+                                   "title":  "حدث خطأ ما!",
+                                   "retryButton":  "المحاولة مرة أخرى",
+                                   "desc":  "حدث خطأ غير متوقع."
+                               }
+               },
+    "tutors":  {
+                   "tryAdjustingFilters":  "حاول تعديل المرشحات للعثور على مدرسين",
+                   "resultsCount":  "{count} مدرس متاح",
+                   "filters":  {
+                                   "minPrice":  "السعر الأدنى",
+                                   "allPreferences":  "جميع التفضيلات",
+                                   "allRatings":  "جميع التقييمات",
+                                   "group":  "جلسات جماعية",
+                                   "sortBy":  "ترتيب حسب",
+                                   "both":  "كليهما",
+                                   "years":  "سنوات",
+                                   "reset":  "إعادة تعيين",
+                                   "minRating":  "التقييم الأدنى",
+                                   "individual":  "جلسات فردية",
+                                   "title":  "المرشحات",
+                                   "maxPrice":  "السعر الأقصى",
+                                   "languages":  "اللغات",
+                                   "teachingPreference":  "تفضيل التدريس",
+                                   "searchPlaceholder":  "أدخل اسم المدرس أو الكلمات الرئيسية",
+                                   "search":  "البحث حسب الاسم أو السيرة الذاتية",
+                                   "priceRange":  "نطاق السعر بالساعة",
+                                   "curriculum":  "المنهج",
+                                   "sortHighestRated":  "الأعلى تقييما",
+                                   "minExperience":  "الخبرة الدنيا",
+                                   "sortMostExperience":  "الأكثر خبرة",
+                                   "sortLowestPrice":  "الأقل سعرا",
+                                   "sortPopular":  "الأكثر شعبية"
+                               },
+                   "subtitle":  "استعرض وتعاقد مع مدرسين مؤهلين للتعلم الشخصي",
+                   "noTutorsFound":  "لم يتم العثور على أي مدرسين",
+                   "showingCount":  "عرض {current} من {total} مدرس",
+                   "error":  "حدث خطأ ما",
+                   "detail":  {
+                                  "whatsapp":  "راسل عبر واتساب",
+                                  "pricing":  "التسعير",
+                                  "bookSession":  "احجز جلسة",
+                                  "sessionRate":  "سعر الجلسة",
+                                  "error":  "المدرس غير موجود",
+                                  "availability":  "التوفر",
+                                  "backToTutors":  "العودة إلى المدرسين",
+                                  "years":  "سنوات",
+                                  "certifications":  "الشهادات والمؤهلات",
+                                  "bookHourly":  "احجز جلسة بالساعة",
+                                  "similarTutors":  "مدرسون متشابهون",
+                                  "noReviews":  "لا توجد تقييمات حتى الآن",
+                                  "studentReviews":  "تقييمات الطلاب",
+                                  "experience":  "الخبرة",
+                                  "languages":  "اللغات",
+                                  "students":  "الطلاب",
+                                  "subjects":  "المواد والمناهج",
+                                  "teachingPreferences":  "تفضيلات التدريس",
+                                  "hourlyRate":  "السعر بالساعة",
+                                  "reviews":  "تقييمات"
+                              },
+                   "loadMore":  "تحميل المزيد",
+                   "title":  "ابحث عن المدرس المثالي لك"
+               },
+    "Metadata":  {
+                     "description":  "دروس خصوصية مميزة للمنهج الوطني السعودي IGCSE والقدرات.",
+                     "title":  "تعليمي | التميز في التعليم الخليجي"
+                 }
 }
