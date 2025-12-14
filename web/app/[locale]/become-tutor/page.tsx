@@ -166,8 +166,9 @@ export default function BecomeTutorPage() {
                 type="text"
                 value={formData.fullName}
                 onChange={(e) => setFormData(prev => ({ ...prev, fullName: e.target.value }))}
-                className={w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 +
-                  (validationErrors.fullName ? 'border-red-500' : 'border-gray-300')+}}
+                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  validationErrors.fullName ? 'border-red-500' : 'border-gray-300'
+                }`}
               />
               {validationErrors.fullName && <p className="text-red-500 text-sm mt-1">{validationErrors.fullName}</p>}
             </div>
@@ -181,8 +182,9 @@ export default function BecomeTutorPage() {
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                className={w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 +
-                  (validationErrors.email ? 'border-red-500' : 'border-gray-300')+}}
+                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  validationErrors.email ? 'border-red-500' : 'border-gray-300'
+                }`}
               />
               {validationErrors.email && <p className="text-red-500 text-sm mt-1">{validationErrors.email}</p>}
             </div>
@@ -196,8 +198,9 @@ export default function BecomeTutorPage() {
                 type="tel"
                 value={formData.mobileNumber}
                 onChange={(e) => setFormData(prev => ({ ...prev, mobileNumber: e.target.value }))}
-                className={w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 +
-                  (validationErrors.mobileNumber ? 'border-red-500' : 'border-gray-300')+}}
+                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  validationErrors.mobileNumber ? 'border-red-500' : 'border-gray-300'
+                }`}
               />
               {validationErrors.mobileNumber && <p className="text-red-500 text-sm mt-1">{validationErrors.mobileNumber}</p>}
             </div>
@@ -225,8 +228,9 @@ export default function BecomeTutorPage() {
                 value={formData.education}
                 onChange={(e) => setFormData(prev => ({ ...prev, education: e.target.value }))}
                 placeholder="e.g., Bachelor in Mathematics"
-                className={w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 +
-                  (validationErrors.education ? 'border-red-500' : 'border-gray-300')+}}
+                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  validationErrors.education ? 'border-red-500' : 'border-gray-300'
+                }`}
               />
               {validationErrors.education && <p className="text-red-500 text-sm mt-1">{validationErrors.education}</p>}
             </div>
@@ -241,8 +245,9 @@ export default function BecomeTutorPage() {
                 min="0"
                 value={formData.yearsOfExperience}
                 onChange={(e) => setFormData(prev => ({ ...prev, yearsOfExperience: parseInt(e.target.value) || 0 }))}
-                className={w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 +
-                  (validationErrors.yearsOfExperience ? 'border-red-500' : 'border-gray-300')+}}
+                className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  validationErrors.yearsOfExperience ? 'border-red-500' : 'border-gray-300'
+                }`}
               />
               {validationErrors.yearsOfExperience && <p className="text-red-500 text-sm mt-1">{validationErrors.yearsOfExperience}</p>}
             </div>
