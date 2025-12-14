@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -117,7 +117,7 @@ export default function BecomeTutorPage() {
 
       setSuccess(true);
       setTimeout(() => {
-        router.push(/${ locale});
+        router.push(`/${locale}`);
       }, 2000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to submit application');
