@@ -1,15 +1,9 @@
-{
-  "version": 2,
-  "builds": [
-    {
-      "src": "web/package.json",
-      "use": "@vercel/next"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "web/$1"
-    }
-  ]
+﻿{
+    "framework":  "nextjs",
+    "buildCommand":  "cd web \u0026\u0026 npm run build",
+    "projectSettings":  {
+                            "rootDirectory":  "web"
+                        },
+    "devCommand":  "cd web \u0026\u0026 npm run dev",
+    "installCommand":  "npm install"
 }
