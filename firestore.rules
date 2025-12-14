@@ -162,9 +162,10 @@ service cloud.firestore {
 
     // Tutor Applications - Allow anyone to submit applications
     match /tutor_applications/{applicationId} {
-      allow create: if true; // Anyone can submit an application
-      allow read: if hasRole('super-admin') || hasRole('admin'); // Only admins can view applications
-      allow update, delete: if hasRole('super-admin') || hasRole('admin'); // Only admins can update/delete
+      allow create: if true;  // Anyone can submit applications
+      allow read: if isAuthenticated() && (hasRole('super-admin') || hasRole('admin')); 
+      allow update: if isAuthenticated() && (hasRole('super-admin') || hasRole('admin'));
+      allow delete: if isAuthenticated() && (hasRole('super-admin') || hasRole('admin'));
     }
 
     // Tutor Reviews - Allow students to submit reviews
