@@ -9,6 +9,8 @@ import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 
 const CURRICULUMS = ['IB', 'GCSE', 'AP', 'CBSE', 'IGCSE', 'A-Level', 'SAT', 'ACT', 'Saudi National'];
 
+const SUBJECTS = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Arabic', 'History', 'Geography', 'Computer Science', 'Economics', 'Accounting', 'French'];
+
 interface ApplicationFormData {
   fullName: string;
   email: string;
@@ -17,6 +19,7 @@ interface ApplicationFormData {
   education: string;
   yearsOfExperience: number;
   selectedCurriculums: string[];
+  selectedSubjects: string[];
   additionalInfo: string;
 }
 
@@ -33,6 +36,7 @@ export default function BecomeTutorPage() {
     education: '',
     yearsOfExperience: 0,
     selectedCurriculums: [],
+    selectedSubjects: [],
     additionalInfo: '',
   });
 
@@ -48,6 +52,15 @@ export default function BecomeTutorPage() {
       selectedCurriculums: prev.selectedCurriculums.includes(curriculum)
         ? prev.selectedCurriculums.filter(c => c !== curriculum)
         : [...prev.selectedCurriculums, curriculum]
+    }));
+  };
+
+  const toggleSubject = (subject: string) => {
+    setFormData(prev => ({
+      ...prev,
+      selectedSubjects: prev.selectedSubjects.includes(subject)
+        ? prev.selectedSubjects.filter(s => s !== subject)
+        : [...prev.selectedSubjects, subject]
     }));
   };
 
@@ -68,6 +81,7 @@ export default function BecomeTutorPage() {
     if (!formData.education.trim()) errors.education = 'Education is required';
     if (formData.yearsOfExperience < 0) errors.yearsOfExperience = 'Experience must be positive';
     if (formData.selectedCurriculums.length === 0) errors.curriculums = 'Select at least one curriculum';
+    if (formData.selectedSubjects.length === 0) errors.subjects = 'Select at least one subject';
     if (!cvFile) errors.cv = 'CV is required';
 
     setValidationErrors(errors);
@@ -107,12 +121,23 @@ export default function BecomeTutorPage() {
         });
       }
 
-      // Submit application
+      // Submit application to Firebase
       await addDoc(applicationsRef, {
         ...formData,
+        selectedSubjects: formData.selectedSubjects,
         cv: cvBase64,
         status: 'pending',
         createdAt: new Date().toISOString(),
+      });
+
+      // Send confirmation email
+      await fetch('/api/send-application-confirmation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+        }),
       });
 
       setSuccess(true);
@@ -271,6 +296,27 @@ export default function BecomeTutorPage() {
                 ))}
               </div>
               {validationErrors.curriculums && <p className="text-red-500 text-sm mt-2">{validationErrors.curriculums}</p>}
+            </div>
+
+            {/* Subjects Selection */}
+            <div>
+              <label className="block text-sm font-medium text-gray-900 mb-3">
+                Subjects You Teach <span className="text-red-500">*</span>
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                {SUBJECTS.map(subject => (
+                  <label key={subject} className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.selectedSubjects.includes(subject)}
+                      onChange={() => toggleSubject(subject)}
+                      className="w-4 h-4 rounded border-gray-300 text-blue-600"
+                    />
+                    <span className="text-sm text-gray-700">{subject}</span>
+                  </label>
+                ))}
+              </div>
+              {validationErrors.subjects && <p className="text-red-500 text-sm mt-2">{validationErrors.subjects}</p>}
             </div>
 
             {/* CV Upload */}
