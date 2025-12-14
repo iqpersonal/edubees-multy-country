@@ -78,7 +78,7 @@ export async function GET(request: NextRequest) {
     }
 
     const snapshot = await getDocs(tutorQuery);
-    let allTutors = snapshot.docs.map((doc) => ({
+    let allTutors: any[] = snapshot.docs.map((doc) => ({
       id: doc.id,
       ...doc.data(),
     }));
