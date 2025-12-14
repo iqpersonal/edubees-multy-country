@@ -160,6 +160,20 @@ service cloud.firestore {
       }
     }
 
+    // Tutor Applications - Allow anyone to submit applications
+    match /tutor_applications/{applicationId} {
+      allow create: if true; // Anyone can submit an application
+      allow read: if hasRole('super-admin') || hasRole('admin'); // Only admins can view applications
+      allow update, delete: if hasRole('super-admin') || hasRole('admin'); // Only admins can update/delete
+    }
+
+    // Tutor Reviews - Allow students to submit reviews
+    match /tutorReviews/{reviewId} {
+      allow create: if isAuthenticated(); // Only authenticated users can create reviews
+      allow read: if true; // Anyone can read reviews
+      allow update, delete: if isAuthenticated() && request.auth.uid == resource.data.studentId || hasRole('super-admin'); // Student or admin can delete
+    }
+
     // Default deny
     match /{document=**} {
       allow read, write: if false;
