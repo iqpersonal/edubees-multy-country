@@ -91,7 +91,7 @@ class _PublicTutorsListScreenState extends ConsumerState<PublicTutorsListScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.findTutor ?? 'Find a Tutor'),
+        title: Text(l10n.findTutor),
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -427,3 +427,4 @@ class _TutorCard extends StatelessWidget {
     );
   }
 }
+

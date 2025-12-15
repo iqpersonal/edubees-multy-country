@@ -2,6 +2,10 @@ import { Request, Response } from 'express';
 import { PaymentProcessingService } from '../services/paymentProcessing.service';
 import { firebaseAdmin } from '../config/firebase';
 
+interface AuthRequest extends Request {
+  user?: { uid: string };
+}
+
 const db = firebaseAdmin.firestore();
 const paymentService = new PaymentProcessingService();
 
@@ -43,7 +47,8 @@ export class PaymentController {
                 transactionId,
                 message: 'Payment recorded successfully'
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error recording payment:', error);
             res.status(500).json({ error: error.message });
         }
@@ -55,7 +60,7 @@ export class PaymentController {
      */
     async requestPayout(req: Request, res: Response): Promise<void> {
         try {
-            const tutorId = req.user?.uid;
+            const tutorId = (req as AuthRequest).user?.uid;
             const { amount } = req.body;
 
             if (!tutorId) {
@@ -75,7 +80,8 @@ export class PaymentController {
                 payoutId,
                 message: 'Payout request submitted. An admin will review shortly.'
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error requesting payout:', error);
             res.status(400).json({ error: error.message });
         }
@@ -102,7 +108,8 @@ export class PaymentController {
                     offset: parseInt(offset as string)
                 }
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error fetching pending payouts:', error);
             res.status(500).json({ error: error.message });
         }
@@ -114,7 +121,7 @@ export class PaymentController {
      */
     async approvePayout(req: Request, res: Response): Promise<void> {
         try {
-            const adminId = req.user?.uid;
+            const adminId = (req as AuthRequest).user?.uid;
             const { payoutId } = req.params;
 
             if (!adminId) {
@@ -128,7 +135,8 @@ export class PaymentController {
                 success: true,
                 message: 'Payout approved and queued for bank transfer'
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error approving payout:', error);
             res.status(400).json({ error: error.message });
         }
@@ -154,7 +162,8 @@ export class PaymentController {
                 success: true,
                 message: 'Payout rejected and balance restored'
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error rejecting payout:', error);
             res.status(400).json({ error: error.message });
         }
@@ -166,7 +175,7 @@ export class PaymentController {
      */
     async updateBankDetails(req: Request, res: Response): Promise<void> {
         try {
-            const tutorId = req.user?.uid;
+            const tutorId = (req as AuthRequest).user?.uid;
             const { iban, accountHolder, bankName, country, currency } = req.body;
 
             if (!tutorId) {
@@ -192,7 +201,8 @@ export class PaymentController {
                 success: true,
                 message: 'Bank details updated successfully'
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error updating bank details:', error);
             res.status(400).json({ error: error.message });
         }
@@ -240,7 +250,8 @@ export class PaymentController {
                     transactionCount
                 }
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error fetching analytics:', error);
             res.status(500).json({ error: error.message });
         }
@@ -267,7 +278,8 @@ export class PaymentController {
                 message: 'Payout marked as completed',
                 trackingNumber
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error completing payout:', error);
             res.status(400).json({ error: error.message });
         }
@@ -279,7 +291,7 @@ export class PaymentController {
      */
     async getPaymentDetails(req: Request, res: Response): Promise<void> {
         try {
-            const tutorId = req.user?.uid;
+            const tutorId = (req as AuthRequest).user?.uid;
 
             if (!tutorId) {
                 res.status(401).json({ error: 'Unauthorized' });
@@ -299,7 +311,8 @@ export class PaymentController {
                 success: true,
                 paymentDetails
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error fetching payment details:', error);
             res.status(500).json({ error: error.message });
         }
@@ -311,7 +324,7 @@ export class PaymentController {
      */
     async getTransactionHistory(req: Request, res: Response): Promise<void> {
         try {
-            const tutorId = req.user?.uid;
+            const tutorId = (req as AuthRequest).user?.uid;
             const { limit = 50, offset = 0 } = req.query;
 
             if (!tutorId) {
@@ -335,7 +348,8 @@ export class PaymentController {
                 transactions,
                 total: transactions.length
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error fetching transaction history:', error);
             res.status(500).json({ error: error.message });
         }
@@ -347,7 +361,7 @@ export class PaymentController {
      */
     async getPayoutHistory(req: Request, res: Response): Promise<void> {
         try {
-            const tutorId = req.user?.uid;
+            const tutorId = (req as AuthRequest).user?.uid;
             const { limit = 50, offset = 0, status } = req.query;
 
             if (!tutorId) {
@@ -376,7 +390,8 @@ export class PaymentController {
                 payouts,
                 total: payouts.length
             });
-        } catch (error) {
+        } catch (err: unknown) {
+            const error = err instanceof Error ? err : new Error(String(err));
             console.error('Error fetching payout history:', error);
             res.status(500).json({ error: error.message });
         }

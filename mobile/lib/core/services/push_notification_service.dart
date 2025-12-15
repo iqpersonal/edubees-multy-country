@@ -20,29 +20,29 @@ class PushNotificationService {
       );
 
       if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        debugPrint('✅ User granted push notification permission');
+        debugPrint(' User granted push notification permission');
       } else {
-        debugPrint('⚠️  User declined push notification permission');
+        debugPrint('  User declined push notification permission');
         return;
       }
 
       // Get FCM token
       String? token = await _firebaseMessaging.getToken();
       if (token != null) {
-        debugPrint('📱 FCM Token: $token');
+        debugPrint(' FCM Token: $token');
         // TODO: Send token to your backend to store in Firestore
         // await saveTokenToDatabase(token);
       }
 
       // Handle token refresh
       _firebaseMessaging.onTokenRefresh.listen((newToken) {
-        debugPrint('🔄 FCM Token refreshed: $newToken');
+        debugPrint(' FCM Token refreshed: $newToken');
         // TODO: Update token in backend
       });
 
       // Handle foreground messages
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-        debugPrint('📬 Foreground message received');
+        debugPrint(' Foreground message received');
         debugPrint('Title: ${message.notification?.title}');
         debugPrint('Body: ${message.notification?.body}');
         debugPrint('Data: ${message.data}');
@@ -53,19 +53,19 @@ class PushNotificationService {
 
       // Handle background message tap
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-        debugPrint('🔔 Notification tapped (background)');
+        debugPrint(' Notification tapped (background)');
         _handleNotificationTap(message);
       });
 
       // Check if app was opened from terminated state via notification
       RemoteMessage? initialMessage = await _firebaseMessaging.getInitialMessage();
       if (initialMessage != null) {
-        debugPrint('🚀 App opened from notification (terminated state)');
+        debugPrint(' App opened from notification (terminated state)');
         _handleNotificationTap(initialMessage);
       }
 
     } catch (e) {
-      debugPrint('❌ Error initializing push notifications: $e');
+      debugPrint(' Error initializing push notifications: $e');
     }
   }
 
@@ -74,7 +74,6 @@ class PushNotificationService {
     
     // Navigate based on notification data
     final String? type = message.data['type'];
-    final String? id = message.data['id']; // Used in switch cases below
     
     switch (type) {
       case 'booking':
@@ -98,9 +97,9 @@ class PushNotificationService {
   Future<void> subscribeToTopic(String topic) async {
     try {
       await _firebaseMessaging.subscribeToTopic(topic);
-      debugPrint('✅ Subscribed to topic: $topic');
+      debugPrint(' Subscribed to topic: $topic');
     } catch (e) {
-      debugPrint('❌ Error subscribing to topic: $e');
+      debugPrint(' Error subscribing to topic: $e');
     }
   }
 
@@ -108,17 +107,17 @@ class PushNotificationService {
   Future<void> unsubscribeFromTopic(String topic) async {
     try {
       await _firebaseMessaging.unsubscribeFromTopic(topic);
-      debugPrint('✅ Unsubscribed from topic: $topic');
+      debugPrint(' Unsubscribed from topic: $topic');
     } catch (e) {
-      debugPrint('❌ Error unsubscribing from topic: $e');
+      debugPrint(' Error unsubscribing from topic: $e');
     }
   }
 }
 
 // Background message handler (must be top-level function)
-@pragma('vm:entry-point')
+@pragma(''vm:entry-point'')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  debugPrint('📭 Background message received');
+  debugPrint(' Background message received');
   debugPrint('Title: ${message.notification?.title}');
   debugPrint('Body: ${message.notification?.body}');
 }

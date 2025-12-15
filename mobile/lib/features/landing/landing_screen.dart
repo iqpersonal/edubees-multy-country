@@ -129,7 +129,7 @@ class LandingScreen extends ConsumerWidget {
                     OutlinedButton.icon(
                       onPressed: () => context.push('/tutors'),
                       icon: const Icon(Icons.person, size: 18),
-                      label: Text(l10n.findTutor ?? 'Find a Tutor'),
+                      label: Text(l10n.findTutor),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         backgroundColor: Colors.white,
@@ -286,3 +286,4 @@ class LandingScreen extends ConsumerWidget {
     );
   }
 }
+
