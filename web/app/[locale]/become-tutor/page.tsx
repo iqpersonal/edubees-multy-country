@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -100,13 +100,25 @@ export default function BecomeTutorPage() {
       setLoading(true);
       setError('');
 
-      // Check for duplicate email
-      const applicationsRef = collection(db, 'tutor_applications');
-      const existingQuery = query(applicationsRef, where('email', '==', formData.email));
-      const existingDocs = await getDocs(existingQuery);
+      // Check if email exists in users collection (already has account)
+      const usersRef = collection(db, 'users');
+      const usersQuery = query(usersRef, where('email', '==', formData.email));
+      const usersDocs = await getDocs(usersQuery);
 
-      if (!existingDocs.empty) {
-        setError('An application with this email already exists');
+      if (!usersDocs.empty) {
+        setError('You already have an account. Please login to continue.');
+        setLoading(false);
+        setTimeout(() => router.push(`/${locale}/login`), 2000);
+        return;
+      }
+
+      // Check if email exists in tutor_applications collection
+      const applicationsRef = collection(db, 'tutor_applications');
+      const applicationsQuery = query(applicationsRef, where('email', '==', formData.email));
+      const applicationsDocs = await getDocs(applicationsQuery);
+
+      if (!applicationsDocs.empty) {
+        setError('You have already submitted an application. Check your email for updates.');
         setLoading(false);
         return;
       }
@@ -121,7 +133,7 @@ export default function BecomeTutorPage() {
         });
       }
 
-      // Submit application to Firebase
+      // Submit application to Firebase (email is new - safe to proceed)
       await addDoc(applicationsRef, {
         ...formData,
         selectedSubjects: formData.selectedSubjects,
