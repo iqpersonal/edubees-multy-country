@@ -8,9 +8,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  turbopack: {
-    root: '..',  // Point to parent directory for .env.local at root level
-  },
 };
 
 export default withNextIntl(nextConfig);
