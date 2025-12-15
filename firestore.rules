@@ -162,8 +162,8 @@ service cloud.firestore {
 
     // Tutor Applications - Allow anyone to submit applications
     match /tutor_applications/{applicationId} {
-      allow create: if true;  // Anyone can submit applications
-      allow read: if isAuthenticated() && (hasRole('super-admin') || hasRole('admin')); 
+      allow create: if true;
+      allow read: if true;
       allow update: if isAuthenticated() && (hasRole('super-admin') || hasRole('admin'));
       allow delete: if isAuthenticated() && (hasRole('super-admin') || hasRole('admin'));
     }
