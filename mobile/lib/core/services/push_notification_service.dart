@@ -115,7 +115,7 @@ class PushNotificationService {
 }
 
 // Background message handler (must be top-level function)
-@pragma(''vm:entry-point'')
+@pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   debugPrint(' Background message received');
   debugPrint('Title: ${message.notification?.title}');
