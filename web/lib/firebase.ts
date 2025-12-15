@@ -1,4 +1,4 @@
-﻿import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAnalytics, isSupported, Analytics } from 'firebase/analytics';
 import { getFirestore, Firestore } from 'firebase/firestore';
 import { getAuth, Auth } from 'firebase/auth';
@@ -41,7 +41,7 @@ function validateFirebaseConfig(): FirebaseConfig {
   }
 
   if (missing.length > 0) {
-    const errorMessage = \Firebase configuration incomplete. Missing environment variables: \. Please check your .env.local file.\;
+    const errorMessage = `Firebase configuration incomplete. Missing environment variables: ${missing.join(", ")}. Please check your .env.local file.`;
     console.error(errorMessage);
     throw new Error(errorMessage);
   }
@@ -183,3 +183,4 @@ export const analytics = new Proxy({} as Analytics | null, {
 // Export types and utilities
 export type { FirebaseConfig };
 export { validateFirebaseConfig };
+
