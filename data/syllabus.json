@@ -1,0 +1,106 @@
+﻿{
+  "boards": [
+    {
+      "id": "CBSE",
+      "name": "CBSE",
+      "standards": [
+        {
+          "id": "6",
+          "name": "Class 6",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Number Systems","Algebra Basics","Geometry Basics"] },
+            { "id": "science", "name": "Science", "topics": ["Food & Nutrition","Atoms and Molecules","Motion"] },
+            { "id": "english", "name": "English", "topics": ["Grammar","Comprehension","Writing Skills"] }
+          ]
+        },
+        {
+          "id": "7",
+          "name": "Class 7",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Integers","Fractions","Lines and Angles"] },
+            { "id": "science", "name": "Science", "topics": ["Heat","Force and Motion","Nutrition"] },
+            { "id": "english", "name": "English", "topics": ["Vocabulary","Comprehension","Essay Writing"] }
+          ]
+        },
+        {
+          "id": "8",
+          "name": "Class 8",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Rational Numbers","Linear Equations","Mensuration"] },
+            { "id": "science", "name": "Science", "topics": ["Crop Production","Synthetic Fibres","Sound"] },
+            { "id": "english", "name": "English", "topics": ["Grammar","Comprehension","Creative Writing"] }
+          ]
+        },
+        {
+          "id": "9",
+          "name": "Class 9",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Polynomials","Coordinate Geometry","Statistics"] },
+            { "id": "science", "name": "Science", "topics": ["Matter","Motion and Force","Heredity"] },
+            { "id": "english", "name": "English", "topics": ["Reading","Writing","Listening"] }
+          ]
+        },
+        {
+          "id": "10",
+          "name": "Class 10",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Real Numbers","Trigonometry","Probability"] },
+            { "id": "science", "name": "Science", "topics": ["Chemical Reactions","Electricity","Human Eye"] },
+            { "id": "english", "name": "English", "topics": ["Literature","Writing Skills","Grammar"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KERALA",
+      "name": "Kerala State",
+      "standards": [
+        {
+          "id": "6",
+          "name": "Class 6",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Number Systems","Basic Algebra","Geometry"] },
+            { "id": "science", "name": "Science", "topics": ["Food","Matter","Force"] },
+            { "id": "english", "name": "English", "topics": ["Grammar","Comprehension","Writing"] }
+          ]
+        },
+        {
+          "id": "7",
+          "name": "Class 7",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Fractions","Algebra","Mensuration"] },
+            { "id": "science", "name": "Science", "topics": ["Heat","Motion","Plant Life"] },
+            { "id": "english", "name": "English", "topics": ["Vocabulary","Comprehension","Essay"] }
+          ]
+        },
+        {
+          "id": "8",
+          "name": "Class 8",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Rational Numbers","Linear Equations","Geometry"] },
+            { "id": "science", "name": "Science", "topics": ["Waves","Chemistry Basics","Nutrition"] },
+            { "id": "english", "name": "English", "topics": ["Grammar","Comprehension","Writing"] }
+          ]
+        },
+        {
+          "id": "9",
+          "name": "Class 9",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Polynomials","Statistics","Coordinate Geometry"] },
+            { "id": "science", "name": "Science", "topics": ["Atoms","Motion","Heredity"] },
+            { "id": "english", "name": "English", "topics": ["Reading","Writing","Listening"] }
+          ]
+        },
+        {
+          "id": "10",
+          "name": "Class 10",
+          "subjects": [
+            { "id": "math", "name": "Mathematics", "topics": ["Real Numbers","Trigonometry","Probability"] },
+            { "id": "science", "name": "Science", "topics": ["Chemical Reactions","Electricity","Human Body"] },
+            { "id": "english", "name": "English", "topics": ["Literature","Writing","Grammar"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
