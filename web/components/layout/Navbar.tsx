@@ -22,15 +22,24 @@ export default function Navbar({ transparent = false }: NavbarProps) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
+        try {
+            const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+                setUser(currentUser);
+                setLoading(false);
+            });
+            return () => unsubscribe();
+        } catch (error) {
+            // Firebase not configured yet - allow app to work without auth
             setLoading(false);
-        });
-        return () => unsubscribe();
+        }
     }, []);
 
     const handleLogout = async () => {
-        await signOut(auth);
+        try {
+            await signOut(auth);
+        } catch (error) {
+            // Ignore logout errors
+        }
     };
 
     const toggleLanguage = () => {
@@ -62,7 +71,7 @@ export default function Navbar({ transparent = false }: NavbarProps) {
             <div className="hidden md:flex gap-8 font-medium text-slate-600">
                 <Link href={`/${locale}/tutors`} className="hover:text-primary transition">{t('nav.findTutors')}</Link>
                 <Link href={`/${locale}/courses`} className="hover:text-primary transition">{t('nav.courses')}</Link>
-                <a href="#" className="hover:text-primary transition">{t('nav.qudratPrep')}</a>
+                <Link href={`/${locale}/privacy`} className="hover:text-primary transition">{t('nav.qudratPrep')}</Link>
                 <Link href={`/${locale}/become-tutor`} className="hover:text-primary transition">{t('nav.becomeTutor')}</Link>
             </div>
             <div className="flex gap-4 items-center">
@@ -93,15 +102,11 @@ export default function Navbar({ transparent = false }: NavbarProps) {
                     </div>
                 ) : (
                     <>
-                        <Link href={`/${locale}/login`}>
-                            <button className="px-6 py-2 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition">
-                                {t('nav.login')}
-                            </button>
+                        <Link href={`/${locale}/login`} className="px-6 py-2 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition no-underline text-slate-700 font-medium">
+                            {t('nav.login')}
                         </Link>
-                        <Link href={`/${locale}/login`}>
-                            <button className="px-6 py-2 rounded-full bg-primary text-white hover:bg-primary-dark transition shadow-lg shadow-primary/30">
-                                {t('nav.signup')}
-                            </button>
+                        <Link href={`/${locale}/signup`} className="px-6 py-2 rounded-full bg-primary text-white hover:bg-primary-dark transition shadow-lg shadow-primary/30 no-underline font-medium">
+                            {t('nav.signup')}
                         </Link>
                     </>
                 )}

@@ -8,6 +8,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  turbopack: {
+    root: '.',  // THIS is the project root
+  },
 };
 
 export default withNextIntl(nextConfig);

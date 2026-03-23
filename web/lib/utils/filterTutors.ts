@@ -2,10 +2,10 @@ import { FilterOptions } from '@/components/SearchFilters';
 
 export interface Tutor {
     id: string;
-    name: string;
+    name?: string;
     email?: string;
     bio?: string;
-    subjects: string[];
+    subjects?: string[];
     curriculum?: string[];
     hourlyRate?: number;
     currency?: string;

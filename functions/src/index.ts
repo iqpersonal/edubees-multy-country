@@ -1,4 +1,4 @@
-import { onRequest } from "firebase-functions/v2/https";
+﻿import { onRequest } from "firebase-functions/v2/https";
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -60,4 +60,4 @@ app.use((req, res) => {
 });
 
 // Export the Express API as a Cloud Function
-export const api = onRequest(app);
+export const api = onRequest({secrets: ['AGORA_APP_ID','AGORA_APP_CERTIFICATE','JWT_SECRET','REFRESH_SECRET']}, app);

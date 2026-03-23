@@ -1,7 +1,8 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
-import { db } from '@/lib/firebase';
+import { useParams } from 'next/navigation';
+import { db, isFirebaseAvailable } from '@/lib/firebase';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { ArrowLeft, Star, MapPin, BookOpen } from 'lucide-react';
 import Link from 'next/link';
@@ -11,10 +12,10 @@ import { filterAndSearchTutors } from '@/lib/utils/filterTutors';
 
 interface Tutor {
     id: string;
-    name: string;
+    name?: string;
     email?: string;
     bio?: string;
-    subjects: string[];
+    subjects?: string[];
     hourlyRate?: number;
     currency?: string;
     rating?: number;
@@ -24,6 +25,9 @@ interface Tutor {
 }
 
 export default function TutorsPage() {
+    const params = useParams();
+    const locale = (params?.locale as string) || 'en';
+    
     const [tutors, setTutors] = useState<Tutor[]>([]);
     const [filteredTutors, setFilteredTutors] = useState<Tutor[]>([]);
     const [loading, setLoading] = useState(true);
@@ -40,6 +44,12 @@ export default function TutorsPage() {
     useEffect(() => {
         async function fetchTutors() {
             try {
+                // Check if Firebase is configured
+                if (!isFirebaseAvailable()) {
+                    setError('Firebase not configured. Please add credentials to .env.local');
+                    setLoading(false);
+                    return;
+                }
                 // Query users collection where role is 'tutor'
                 // Note: Ensure you have a composite index if you add more filters
                 // For now, we just fetch all users and filter client side if needed, 
@@ -135,15 +145,15 @@ export default function TutorsPage() {
                                 <div className="flex justify-between items-start mb-4">
                                     <div className="flex items-center gap-3">
                                         <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 font-bold text-xl">
-                                            {tutor.name.charAt(0)}
+                                            {tutor.name?.charAt(0) || '?'}
                                         </div>
                                         <div>
-                                            <Link href={`/tutors/${tutor.id}`}>
-                                                <h3 className="font-bold text-slate-900 group-hover:text-primary transition cursor-pointer">{tutor.name}</h3>
+                                            <Link href={`/${locale}/tutors/${tutor.id}`}>
+                                                <h3 className="font-bold text-slate-900 group-hover:text-primary transition cursor-pointer">{tutor.name || 'Unknown Tutor'}</h3>
                                             </Link>
                                             <div className="flex items-center gap-1 text-yellow-500 text-sm">
                                                 <Star className="w-4 h-4 fill-current" />
-                                                <span className="font-medium">{tutor.rating}</span>
+                                                <span className="font-medium">{tutor.rating || 'N/A'}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -155,11 +165,11 @@ export default function TutorsPage() {
                                 </div>
 
                                 <p className="text-slate-600 text-sm mb-6 line-clamp-2 h-10">
-                                    {tutor.bio}
+                                    {tutor.bio || 'No bio available'}
                                 </p>
 
                                 <div className="flex flex-wrap gap-2 mb-6">
-                                    {tutor.subjects.map((subject) => (
+                                    {tutor.subjects?.map((subject) => (
                                         <span key={subject} className="px-3 py-1 bg-slate-50 text-slate-600 text-xs rounded-full border border-slate-200">
                                             {subject}
                                         </span>
@@ -168,10 +178,10 @@ export default function TutorsPage() {
 
                                 <div className="flex items-center justify-between pt-4 border-t border-slate-50">
                                     <div>
-                                        <span className="text-lg font-bold text-slate-900">{tutor.hourlyRate} {tutor.currency}</span>
+                                        <span className="text-lg font-bold text-slate-900">{tutor.hourlyRate || 'TBD'} {tutor.currency || ''}</span>
                                         <span className="text-slate-400 text-sm">/hr</span>
                                     </div>
-                                    <Link href={`/tutors/${tutor.id}`}>
+                                    <Link href={`/${locale}/tutors/${tutor.id}`}>
                                         <button className="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary-dark transition">
                                             View Profile
                                         </button>

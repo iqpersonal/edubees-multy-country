@@ -1,4 +1,4 @@
-import { NextIntlClientProvider } from 'next-intl';
+﻿import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
@@ -6,6 +6,7 @@ import "./globals.css";
 import { Metadata } from 'next';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import QueryProvider from '@/lib/providers/QueryProvider';
+import { ClientBodyWrapper } from '@/components/ClientBodyWrapper';
 // Force Next.js to trace the i18n directory
 import '@/i18n/request';
 
@@ -34,7 +35,7 @@ export default async function RootLayout({
 }) {
     const { locale } = await params;
 
-    // Validate that the incoming `locale` is valid
+    // Validate that the incoming locale is valid
     if (!['en', 'ar'].includes(locale)) {
         notFound();
     }
@@ -46,16 +47,20 @@ export default async function RootLayout({
     // side is the easiest way to get started
     const messages = await getMessages();
 
+    const bodyClassName = `${inter.variable} ${ibmPlexSansArabic.variable} font-sans bg-slate-50 text-slate-900`;
+
     return (
         <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
-            <body className={`${inter.variable} ${ibmPlexSansArabic.variable} font-sans bg-slate-50 text-slate-900`} suppressHydrationWarning>
-                <ErrorBoundary>
-                    <QueryProvider>
-                        <NextIntlClientProvider messages={messages}>
-                            {children}
-                        </NextIntlClientProvider>
-                    </QueryProvider>
-                </ErrorBoundary>
+            <body suppressHydrationWarning>
+                <ClientBodyWrapper className={bodyClassName}>
+                    <ErrorBoundary>
+                        <QueryProvider>
+                            <NextIntlClientProvider messages={messages}>
+                                {children}
+                            </NextIntlClientProvider>
+                        </QueryProvider>
+                    </ErrorBoundary>
+                </ClientBodyWrapper>
             </body>
         </html>
     );

@@ -1,0 +1,86 @@
+﻿# APK BUILD ISSUE ANALYSIS & SOLUTIONS
+
+## ISSUE #1: INSUFFICIENT SYSTEM MEMORY (PRIMARY BLOCKER)
+
+
+### The Problem:
+- **System RAM:** 7.68 GB total
+- **Free RAM:** Only 1.62 GB available during build
+- **Gradle Config:** Requesting 8GB heap (-Xmx8G in gradle.properties)
+- **Error:** JVM crash with "insufficient memory for Java Runtime"
+
+The gradle.properties file is configured to use 8GB of heap memory, but the system only has 7.68GB total, and only 1.62GB is free. This causes Out-of-Memory errors.
+
+### Root Cause Analysis:
+- Line in android/gradle.properties:
+  org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G
+
+This setting was probably configured on a machine with more RAM.
+
+### Solution:
+Reduce Gradle heap memory to match available system resources.
+
+---
+
+## ISSUE #2: WINDOWS DEVELOPER MODE NOT ENABLED
+
+
+### The Problem:
+- Error: "Building with plugins requires symlink support"
+- Flutter needs symlinks to build, which requires Windows Developer Mode
+- Cannot enable without admin privileges
+
+### Root Cause:
+Flutter on Windows requires symlink support for proper dependency management during the build process.
+
+### Solution:
+Use --android-skip-build-dependency-validation or build on WSL/Linux instead.
+
+---
+
+## ISSUE #3: BATCH JOB TERMINATION PROMPTS
+
+
+### The Problem:
+- Gradle builds show: "Terminate batch job (Y/N)?" prompts
+- These prompts interrupt the build mid-process
+- Caused by running gradlew in environments that prompt for batch termination
+
+### Root Cause:
+PowerShell and cmd.exe can show termination prompts when running long-running batch processes.
+
+### Solution:
+Use Start-Process with -NoNewWindow and -Wait flags to suppress prompts.
+
+---
+
+## ISSUE #4: MISSING SIGNING CONFIGURATION
+
+
+### The Problem:
+- Build expects: android/key.properties file for release signing
+- File doesn't exist, causing warning but build continues
+- Release builds fail without proper keystore
+
+### Root Cause:
+For release APKs, a signing keystore is required but hasn't been set up.
+
+### Solution:
+Create debug APK first (requires no keystore), or set up release keystore.
+
+---
+
+## ISSUE #5: OUTDATED KOTLIN VERSION
+
+
+### The Problem:
+- Kotlin version 2.0.21 is outdated
+- Warning: "Flutter support will soon be dropped"
+- Need Kotlin 2.1.0 or higher
+
+### Root Cause:
+Project configured with older Kotlin version.
+
+### Solution:
+Update settings.gradle to use Kotlin 2.1.0+
+

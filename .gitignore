@@ -40,3 +40,8 @@ ui-debug.log*
 
 # Firebase
 .firebase/
+backend/serviceAccountKey.json
+functions/serviceAccountKey.json
+web/.env.local
+backend/.env
+functions/.env

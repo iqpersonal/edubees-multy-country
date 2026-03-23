@@ -14,136 +14,218 @@ interface FirebaseConfig {
   measurementId?: string;
 }
 
-// Initialize Firebase (no validation yet)
-let appInstance = getApps().length > 0 ? getApp() : null;
-let initialized = false;
+class FirebaseInitializationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'FirebaseInitializationError';
+  }
+}
 
 // Services
 let dbInstance: Firestore | null = null;
 let authInstance: Auth | null = null;
 let storageInstance: FirebaseStorage | null = null;
+let initialized = false;
+let firebaseConfigAvailable = false;
 
+/**
+ * Get Firebase config directly with detailed logging
+ */
+function getFirebaseConfigOrNull(): FirebaseConfig | null {
+  try {
+    // Direct references - Next.js should replace these at build time
+    const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+    const authDomain = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN;
+    const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+    const storageBucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+    const messagingSenderId = process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID;
+    const appId = process.env.NEXT_PUBLIC_FIREBASE_APP_ID;
+    const measurementId = process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID;
+
+    // DEBUG: Log what we actually got
+    if (typeof window !== 'undefined') {
+      console.log('[Firebase] Environment Variables Received:');
+      console.log('  apiKey:', apiKey ? `${apiKey.substring(0, 10)}...` : 'UNDEFINED');
+      console.log('  authDomain:', authDomain);
+      console.log('  projectId:', projectId);
+      console.log('  storageBucket:', storageBucket);
+      console.log('  messagingSenderId:', messagingSenderId);
+      console.log('  appId:', appId);
+      console.log('  measurementId:', measurementId);
+    }
+
+    // Validate all required fields exist and are not placeholders
+    const requiredFields = [
+      { name: 'apiKey', value: apiKey },
+      { name: 'authDomain', value: authDomain },
+      { name: 'projectId', value: projectId },
+      { name: 'storageBucket', value: storageBucket },
+      { name: 'messagingSenderId', value: messagingSenderId },
+      { name: 'appId', value: appId },
+    ];
+
+    for (const field of requiredFields) {
+      // Check: not empty
+      if (!field.value || field.value.trim() === '') {
+        if (typeof window !== 'undefined') {
+          console.log(`[Firebase] FAILED: ${field.name} is empty`);
+        }
+        return null;
+      }
+      // Check: not a placeholder from .env.example
+      if (field.value.includes('YOUR_') || field.value.includes('_HERE') || field.value === 'PLACEHOLDER') {
+        if (typeof window !== 'undefined') {
+          console.log(`[Firebase] FAILED: ${field.name} is a placeholder: ${field.value}`);
+        }
+        return null;
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      console.log('[Firebase] All variables validated successfully');
+    }
+
+    return {
+      apiKey,
+      authDomain,
+      projectId,
+      storageBucket,
+      messagingSenderId,
+      appId,
+      measurementId,
+    };
+  } catch (error) {
+    if (typeof window !== 'undefined') {
+      console.error('[Firebase] Error in getFirebaseConfigOrNull:', error);
+    }
+    return null;
+  }
+}
+
+/**
+ * Initializes Firebase app and services
+ */
 function initializeFirebase(): boolean {
-  if (initialized) return !!appInstance;
+  if (initialized) {
+    return firebaseConfigAvailable;
+  }
 
-  const requiredVars = [
-    'NEXT_PUBLIC_FIREBASE_API_KEY',
-    'NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN',
-    'NEXT_PUBLIC_FIREBASE_PROJECT_ID',
-    'NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET',
-    'NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
-    'NEXT_PUBLIC_FIREBASE_APP_ID',
-  ] as const;
-
-  const missing = requiredVars.filter(varName => !process.env[varName]);
-
-  if (missing.length > 0) {
-    const missingList = missing.join(', ');
-    console.warn(
-      ' Firebase not fully configured. Missing: ' + missingList + '. ' +
-      'Check your .env.local file.'
-    );
-    initialized = true;
-    return false;
+  if (typeof window !== 'undefined') {
+    console.log('[Firebase] Starting initialization...');
   }
 
   try {
-    const config: FirebaseConfig = {
-      apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY!,
-      authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN!,
-      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID!,
-      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET!,
-      messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID!,
-      appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID!,
-      measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
-    };
+    // Check if Firebase app already exists
+    if (getApps().length > 0) {
+      const app = getApp();
+      dbInstance = getFirestore(app);
+      authInstance = getAuth(app);
+      storageInstance = getStorage(app);
+      initialized = true;
+      firebaseConfigAvailable = true;
+      if (typeof window !== 'undefined') {
+        console.log('[Firebase] Using existing Firebase app');
+      }
+      return true;
+    }
 
-    appInstance = getApps().length > 0 ? getApp() : initializeApp(config);
-    console.log(' Firebase initialized successfully');
+    // Get and validate Firebase config
+    const firebaseConfig = getFirebaseConfigOrNull();
+    if (!firebaseConfig) {
+      initialized = true;
+      firebaseConfigAvailable = false;
+      if (typeof window !== 'undefined') {
+        console.warn('[Firebase] Configuration validation failed - Firebase will not be available');
+      }
+      return false;
+    }
+
+    // Initialize Firebase
+    if (typeof window !== 'undefined') {
+      console.log('[Firebase] Initializing with config...');
+    }
+    const app = initializeApp(firebaseConfig);
+    dbInstance = getFirestore(app);
+    authInstance = getAuth(app);
+    storageInstance = getStorage(app);
+
+    // Initialize Analytics only in browser
+    if (typeof window !== 'undefined') {
+      isSupported().then(supported => {
+        if (supported) {
+          getAnalytics(app);
+        }
+      });
+    }
+
     initialized = true;
+    firebaseConfigAvailable = true;
+    if (typeof window !== 'undefined') {
+      console.log('[Firebase] Successfully initialized');
+    }
     return true;
   } catch (error) {
-    console.error(' Firebase initialization failed:', error);
     initialized = true;
+    firebaseConfigAvailable = false;
+    if (typeof window !== 'undefined') {
+      console.error('[Firebase] Initialization error:', error);
+    }
     return false;
   }
 }
 
 export function getFirestoreDb(): Firestore | null {
-  if (!initializeFirebase()) return null;
-  if (!dbInstance && appInstance) {
-    try {
-      dbInstance = getFirestore(appInstance);
-    } catch (error) {
-      console.error('Failed to get Firestore:', error);
-    }
+  if (!dbInstance && !initialized) {
+    initializeFirebase();
   }
-  return dbInstance;
+  return dbInstance || null;
 }
 
 export function getAuthInstance(): Auth | null {
-  if (!initializeFirebase()) return null;
-  if (!authInstance && appInstance) {
-    try {
-      authInstance = getAuth(appInstance);
-    } catch (error) {
-      console.error('Failed to get Auth:', error);
-    }
+  if (!authInstance && !initialized) {
+    initializeFirebase();
   }
-  return authInstance;
+  return authInstance || null;
 }
 
 export function getStorageInstance(): FirebaseStorage | null {
-  if (!initializeFirebase()) return null;
-  if (!storageInstance && appInstance) {
-    try {
-      storageInstance = getStorage(appInstance);
-    } catch (error) {
-      console.error('Failed to get Storage:', error);
-    }
+  if (!storageInstance && !initialized) {
+    initializeFirebase();
   }
-  return storageInstance;
+  return storageInstance || null;
 }
 
-// Backward compatibility - try to initialize but don't throw
-export const dbExport = (() => {
-  try {
-    return getFirestoreDb();
-  } catch {
-    return null;
+export function isFirebaseAvailable(): boolean {
+  if (typeof window !== 'undefined') {
+    console.log('[Firebase] isFirebaseAvailable() called, initialized:', initialized);
   }
-})();
-
-export const authExport = (() => {
-  try {
-    return getAuthInstance();
-  } catch {
-    return null;
+  if (!initialized) {
+    initializeFirebase();
   }
-})();
-
-export const firebaseStorageExport = (() => {
-  try {
-    return getStorageInstance();
-  } catch {
-    return null;
+  if (typeof window !== 'undefined') {
+    console.log('[Firebase] isFirebaseAvailable() returning:', firebaseConfigAvailable);
   }
-})();
-
-// Analytics
-if (typeof window !== 'undefined' && appInstance) {
-  isSupported().then((supported) => {
-    if (supported) {
-      try {
-        getAnalytics(appInstance!);
-      } catch (error) {
-        console.warn('Firebase Analytics not available');
-      }
-    }
-  });
+  return firebaseConfigAvailable;
 }
 
-export { appInstance as app };
-export { dbExport as db };
-export { authExport as auth };
-export { firebaseStorageExport as firebaseStorage };
+export const db = new Proxy({}, {
+  get() {
+    const instance = getFirestoreDb();
+    if (!instance) {
+      throw new FirebaseInitializationError('Firestore not available. Firebase credentials not configured.');
+    }
+    return instance;
+  },
+}) as Firestore;
+
+export const auth = new Proxy({}, {
+  get() {
+    const instance = getAuthInstance();
+    if (!instance) {
+      throw new FirebaseInitializationError('Auth not available. Firebase credentials not configured.');
+    }
+    return instance;
+  },
+}) as Auth;
+
+export { FirebaseInitializationError };

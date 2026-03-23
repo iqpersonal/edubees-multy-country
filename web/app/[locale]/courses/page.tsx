@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { db, isFirebaseAvailable } from '@/lib/firebase';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import { useTranslations, useLocale } from 'next-intl';
@@ -30,6 +30,11 @@ export default function CoursesPage() {
     useEffect(() => {
         const fetchCourses = async () => {
             try {
+                // Check if Firebase is configured
+                if (!isFirebaseAvailable()) {
+                    setLoading(false);
+                    return;
+                }
                 const querySnapshot = await getDocs(collection(db, 'courses'));
                 const coursesData = querySnapshot.docs.map(doc => ({
                     id: doc.id,

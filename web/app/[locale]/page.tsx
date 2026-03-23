@@ -1,12 +1,14 @@
 'use client';
 
 import Image from "next/image";
+import Link from "next/link";
 import { BookOpen, Video, Award, ArrowLeft } from "lucide-react";
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import Navbar from "@/components/layout/Navbar";
 
 export default function Home() {
     const t = useTranslations('HomePage');
+    const locale = useLocale();
 
     return (
         <main className="min-h-screen flex flex-col">
@@ -32,12 +34,8 @@ export default function Home() {
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start rtl:flex-row-reverse">
-                        <button className="px-8 py-4 rounded-xl bg-primary text-white text-lg font-bold hover:bg-primary-dark transition shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
-                            {t('hero.bookTrial')} <ArrowLeft className="w-5 h-5 rotate-180 rtl:rotate-0" />
-                        </button>
-                        <button className="px-8 py-4 rounded-xl bg-white text-slate-700 text-lg font-bold border border-slate-200 hover:bg-slate-50 transition flex items-center justify-center gap-2">
-                            <Video className="w-5 h-5" /> {t('hero.watchDemo')}
-                        </button>
+                        <Link href={`/${locale}/signup`} className="px-8 py-4 rounded-xl bg-primary text-white text-lg font-bold hover:bg-primary-dark transition shadow-xl shadow-primary/20 flex items-center justify-center gap-2 no-underline">{t('hero.bookTrial')} <ArrowLeft className="w-5 h-5 rotate-180 rtl:rotate-0" /></Link>
+                        <a href="#demo" className="px-8 py-4 rounded-xl bg-white text-slate-700 text-lg font-bold border border-slate-200 hover:bg-slate-50 transition flex items-center justify-center gap-2"><Video className="w-5 h-5" /> {t('hero.watchDemo')}</a>
                     </div>
 
                     <div className="pt-8 flex items-center justify-center md:justify-start gap-8 text-slate-400">

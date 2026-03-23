@@ -1,4 +1,4 @@
-﻿import { db } from "@/lib/firebase";
+import { getFirestoreDb } from '@/lib/firebase';
 import {
   collection,
   query,
@@ -9,72 +9,106 @@ import {
   limit,
   startAfter,
   orderBy,
-} from "firebase/firestore";
-import { NextRequest, NextResponse } from "next/server";
-import type { FilterParams, TutorListResponse, TutorCardProps } from "@/types/tutor";
+} from 'firebase/firestore';
+import { NextRequest, NextResponse } from 'next/server';
+import type { FilterParams, TutorListResponse, TutorCardProps } from '@/types/tutor';
+import { validateTutorFilters, createValidationError, API_LIMITS } from '@/lib/api/validation';
+import { checkRateLimit } from '@/lib/api/auth';
 
 export async function GET(request: NextRequest) {
   try {
+    // Apply rate limiting (public endpoint, more lenient)
+    const rateLimit = checkRateLimit(request, 'search');
+    if (rateLimit.limited) {
+      return rateLimit.response!;
+    }
+
     const searchParams = request.nextUrl.searchParams;
 
-    const curriculum = searchParams.getAll("curriculum");
-    const languages = searchParams.getAll("languages");
-    const minRate = searchParams.get("minRate") ? parseInt(searchParams.get("minRate")!) : undefined;
-    const maxRate = searchParams.get("maxRate") ? parseInt(searchParams.get("maxRate")!) : undefined;
-    const minExperience = searchParams.get("minExperience")
-      ? parseInt(searchParams.get("minExperience")!)
-      : undefined;
-    const minRating = searchParams.get("minRating")
-      ? parseFloat(searchParams.get("minRating")!)
-      : undefined;
-    const teachingPreference = searchParams.get("teachingPreference") || undefined;
-    const search = searchParams.get("search")?.toLowerCase() || undefined;
-    const sortBy = (searchParams.get("sortBy") as any) || "popular";
-    const pageSize = Math.min(parseInt(searchParams.get("limit") || "20"), 100);
-    const offset = parseInt(searchParams.get("offset") || "0");
+    // Convert search params to object for validation
+    const filterParams = {
+      search: searchParams.get('search') || undefined,
+      curriculum: searchParams.getAll('curriculum') || undefined,
+      languages: searchParams.getAll('languages') || undefined,
+      minRate: searchParams.get('minRate') || undefined,
+      maxRate: searchParams.get('maxRate') || undefined,
+      minExperience: searchParams.get('minExperience') || undefined,
+      minRating: searchParams.get('minRating') || undefined,
+      maxPrice: searchParams.get('maxPrice') || undefined,
+      teachingPreference: searchParams.get('teachingPreference') || undefined,
+      sortBy: searchParams.get('sortBy') || 'popular',
+      limit: searchParams.get('limit') || '20',
+      offset: searchParams.get('offset') || '0',
+    };
 
-    const constraints: any[] = [where("isActive", "==", true)];
+    // Validate query parameters
+    const validation = validateTutorFilters(filterParams);
+    if (!validation.valid) {
+      const errorMessage = createValidationError(validation.errors);
+      console.warn('Tutor filter validation failed:', validation.errors);
+      return NextResponse.json({ error: errorMessage }, { status: 400 });
+    }
+
+    // Use sanitized parameters
+    const curriculum = validation.sanitized?.curriculum || [];
+    const languages = validation.sanitized?.languages || [];
+    const minRate = validation.sanitized?.minRate;
+    const maxRate = validation.sanitized?.maxRate;
+    const minExperience = validation.sanitized?.minExperience;
+    const minRating = validation.sanitized?.minRating;
+    const teachingPreference = searchParams.get('teachingPreference') || undefined;
+    const search = validation.sanitized?.search;
+    const sortBy = filterParams.sortBy as string;
+    const pageSize = validation.sanitized?.pageSize || Math.min(parseInt(filterParams.limit as string) || 20, API_LIMITS.MAX_PAGINATION_SIZE);
+    const offset = validation.sanitized?.offset || parseInt(filterParams.offset as string) || 0;
+
+    const db = getFirestoreDb();
+    if (!db) {
+      return NextResponse.json({ error: 'Firebase not configured' }, { status: 503 });
+    }
+
+    const constraints: any[] = [where('isActive', '==', true)];
 
     if (minRate !== undefined) {
-      constraints.push(where("hourlyRate", ">=", minRate));
+      constraints.push(where('hourlyRate', '>=', minRate));
     }
     if (maxRate !== undefined) {
-      constraints.push(where("hourlyRate", "<=", maxRate));
+      constraints.push(where('hourlyRate', '<=', maxRate));
     }
     if (minExperience !== undefined) {
-      constraints.push(where("yearsOfExperience", ">=", minExperience));
+      constraints.push(where('yearsOfExperience', '>=', minExperience));
     }
     if (minRating !== undefined) {
-      constraints.push(where("averageRating", ">=", minRating));
+      constraints.push(where('averageRating', '>=', minRating));
     }
     if (teachingPreference) {
-      constraints.push(where("teachingPreferences", "array-contains", teachingPreference));
+      constraints.push(where('teachingPreferences', 'array-contains', teachingPreference));
     }
     if (curriculum.length > 0) {
-      constraints.push(where("curriculums", "array-contains-any", curriculum));
+      constraints.push(where('curriculums', 'array-contains-any', curriculum));
     }
 
     let orderByClause: any[] = [];
     switch (sortBy) {
-      case "rated":
-        orderByClause = [orderBy("averageRating", "desc"), orderBy("createdAt", "desc")];
+      case 'rated':
+        orderByClause = [orderBy('averageRating', 'desc'), orderBy('createdAt', 'desc')];
         break;
-      case "price":
-        orderByClause = [orderBy("hourlyRate", "asc"), orderBy("createdAt", "desc")];
+      case 'price':
+        orderByClause = [orderBy('hourlyRate', 'asc'), orderBy('createdAt', 'desc')];
         break;
-      case "experience":
-        orderByClause = [orderBy("yearsOfExperience", "desc"), orderBy("createdAt", "desc")];
+      case 'experience':
+        orderByClause = [orderBy('yearsOfExperience', 'desc'), orderBy('createdAt', 'desc')];
         break;
-      case "popular":
+      case 'popular':
       default:
-        orderByClause = [orderBy("studentCount", "desc"), orderBy("createdAt", "desc")];
+        orderByClause = [orderBy('studentCount', 'desc'), orderBy('createdAt', 'desc')];
     }
 
     let tutorQuery: Query<DocumentData>;
     if (constraints.length > 0 && orderByClause.length > 0) {
-      tutorQuery = query(collection(db, "tutors"), ...constraints, ...orderByClause);
+      tutorQuery = query(collection(db, 'tutors'), ...constraints, ...orderByClause);
     } else {
-      tutorQuery = query(collection(db, "tutors"), ...orderByClause);
+      tutorQuery = query(collection(db, 'tutors'), ...orderByClause);
     }
 
     const snapshot = await getDocs(tutorQuery);
@@ -102,7 +136,7 @@ export async function GET(request: NextRequest) {
       id: tutor.id,
       name: tutor.name,
       profilePictureUrl: tutor.profilePictureUrl,
-      bio: tutor.bio?.substring(0, 150) + "...",
+      bio: tutor.bio?.substring(0, 150) + '...',
       hourlyRate: tutor.hourlyRate,
       averageRating: tutor.averageRating,
       yearsOfExperience: tutor.yearsOfExperience,
@@ -118,9 +152,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error("Error fetching tutors:", error);
+    console.error('Error fetching tutors:', error);
     return NextResponse.json(
-      { error: "Failed to fetch tutors" },
+      { error: 'Failed to fetch tutors' },
       { status: 500 }
     );
   }
