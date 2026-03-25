@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { firebaseAdmin } from '../config/firebase';
+import { RtcTokenBuilder, RtcRole } from 'agora-token';
 
 export class ClassController {
     /**
@@ -23,27 +24,53 @@ export class ClassController {
             return res.status(403).json({ error: 'Unauthorized' });
         }
 
-        // Generate Agora Token (Mock)
-        // In production: use Agora SDK to generate RtcToken
         const agoraAppId = process.env.AGORA_APP_ID;
+        const agoraCertificate = process.env.AGORA_APP_CERTIFICATE;
+
+        if (!agoraAppId || !agoraCertificate) {
+            return res.status(500).json({ error: 'Agora credentials not configured' });
+        }
+
         const channelName = bookingId;
-        const token = `mock-agora-token-${channelName}-${userId}`;
+        const role = booking?.tutorId === userId ? RtcRole.PUBLISHER : RtcRole.SUBSCRIBER;
+        const tokenExpireSeconds = 3600; // 1 hour
+        const privilegeExpireSeconds = 3600;
+
+        const token = RtcTokenBuilder.buildTokenWithUid(
+            agoraAppId,
+            agoraCertificate,
+            channelName,
+            0, // uid 0 = string user account mode
+            role,
+            tokenExpireSeconds,
+            privilegeExpireSeconds
+        );
 
         return res.json({
             channelName,
             token,
             appId: agoraAppId,
-            uid: userId // Using string or int UID depending on Agora config
+            uid: userId
         });
     }
 
     /**
-     * Webhook or endpoint to save recording details after class ends.
+     * Webhook endpoint to save recording details after class ends.
+     * Should be called by Agora recording service with a shared secret.
      */
     async handleRecordingCallback(req: Request, res: Response) {
+        // Verify callback secret
+        const callbackSecret = req.headers['x-agora-callback-secret'];
+        if (callbackSecret !== process.env.AGORA_CALLBACK_SECRET) {
+            return res.status(401).json({ error: 'Unauthorized callback' });
+        }
+
         const { channelName, fileUrl, duration } = req.body;
 
-        // channelName is usually the bookingId in our logic
+        if (!channelName || !fileUrl) {
+            return res.status(400).json({ error: 'Missing required fields: channelName, fileUrl' });
+        }
+
         const bookingId = channelName;
 
         await firebaseAdmin.firestore().collection('bookings').doc(bookingId).update({
