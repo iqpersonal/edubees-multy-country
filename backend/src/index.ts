@@ -24,7 +24,7 @@ app.use(helmet());
 const corsOptions = {
     origin: isProduction
         ? ['https://talimi.app', 'https://www.talimi.app'] // Replace with your domains
-        : '*',
+        : ['http://localhost:3000', 'http://localhost:3001'],
     credentials: true,
 };
 app.use(cors(corsOptions));

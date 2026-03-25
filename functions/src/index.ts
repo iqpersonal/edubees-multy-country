@@ -13,7 +13,12 @@ dotenv.config();
 const app = express();
 
 // Automatically allow cross-origin requests
-app.use(cors({ origin: true }));
+app.use(cors({
+    origin: process.env.NODE_ENV === 'production'
+        ? ['https://talimi.app', 'https://www.talimi.app']
+        : ['http://localhost:3000', 'http://localhost:3001'],
+    credentials: true
+}));
 app.use(express.json());
 
 // Debug Middleware

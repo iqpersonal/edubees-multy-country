@@ -1,4 +1,4 @@
-﻿rules_version = '2';
+rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     match /teacher_uploads/{userId}/{allPaths=**} {
@@ -6,7 +6,16 @@ service firebase.storage {
       allow read: if request.auth != null;
     }
     match /recordings/{classId}/{fileName} {
-      allow read: if request.auth != null && (resource.metadata.visibility == 'public' || request.auth.uid in resource.metadata.allowedUsers);
+      allow read: if request.auth != null && (
+        resource == null ||
+        resource.metadata.visibility == 'public' ||
+        (resource.metadata.allowedUsers != null && request.auth.uid in resource.metadata.allowedUsers)
+      );
+      allow write: if request.auth != null && request.auth.token.role == 'teacher';
+    }
+    match /courses/{userId}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
