@@ -27,6 +27,20 @@ describe('Phase 5: Webhooks and Payment Processing', () => {
         testTutorId = `tutor_test_${Date.now()}`;
         testStudentId = `student_test_${Date.now()}`;
         testPayoutId = `payout_test_${Date.now()}`;
+
+        // Create required Firestore documents for integration tests
+        await db.collection('bookings').doc(testBookingId).set({
+            studentId: testStudentId,
+            tutorId: testTutorId,
+            status: 'pending',
+            amount: 0,
+            createdAt: new Date().toISOString()
+        });
+
+        await db.collection('users').doc(testStudentId).set({
+            studentMetrics: { totalSpent: 0, lastPaymentDate: '' },
+            createdAt: new Date().toISOString()
+        });
     });
 
     afterEach(async () => {
@@ -116,7 +130,7 @@ describe('Phase 5: Webhooks and Payment Processing', () => {
             const earnings = tutorEarningsSnapshot.docs[0].data();
             expect(earnings.totalEarnings).toBe(790); // 1000 - 200 (commission) - 10 (tax)
             expect(earnings.totalCommissions).toBe(200);
-            expect(earnings.totalTaxes).toBe(50); // 5% of 1000
+            expect(earnings.totalTaxes).toBe(10); // 5% of commission (200)
         });
 
         it('should queue confirmation email for student', async () => {
@@ -348,42 +362,55 @@ describe('Phase 5: Webhooks and Payment Processing', () => {
         });
 
         it('should reject invalid IBAN', async () => {
-            // Arrange & Act & Assert
-            await expect(
-                bankTransferService.initiateBankTransfer({
-                    payoutId: testPayoutId,
-                    tutorId: testTutorId,
-                    amount: 500,
-                    currency: 'SAR',
-                    iban: 'INVALID', // Invalid IBAN
-                    accountHolder: 'Test Account',
-                    bankName: 'Test Bank',
-                    country: 'SA'
-                })
-            ).rejects.toThrow('Invalid IBAN');
+            // Arrange & Act
+            const result = await bankTransferService.initiateBankTransfer({
+                payoutId: testPayoutId,
+                tutorId: testTutorId,
+                amount: 500,
+                currency: 'SAR',
+                iban: 'INVALID', // Invalid IBAN
+                accountHolder: 'Test Account',
+                bankName: 'Test Bank',
+                country: 'SA'
+            });
+
+            // Assert: function returns error object instead of throwing
+            expect(result.success).toBe(false);
+            expect(result.error).toContain('Invalid IBAN');
         });
 
         it('should determine correct transfer method by country', async () => {
             // Test cases: (country) -> transfer method
             const testCases = [
-                { country: 'SA', expected: 'LOCAL' }, // Saudi Arabia
-                { country: 'AE', expected: 'LOCAL' }, // UAE
-                { country: 'US', expected: 'ACH' },   // USA
-                { country: 'GB', expected: 'SWIFT' }  // UK
+                { country: 'SA', expected: 'LOCAL', iban: 'SA4410000033084028375921' },
+                { country: 'AE', expected: 'LOCAL', iban: 'AE460090000000123456789' },
+                { country: 'US', expected: 'ACH', iban: 'SA4410000033084028375921' },
+                { country: 'GB', expected: 'SWIFT', iban: 'GB29NWBK60161331926819' }
             ];
 
             for (const testCase of testCases) {
-                const result = await bankTransferService.initiateBankTransfer({
-                    payoutId: `${testPayoutId}_${testCase.country}`,
+                const payoutId = `${testPayoutId}_${testCase.country}`;
+
+                // Create payout document required by initiateBankTransfer
+                await db.collection('tutorPayouts').doc(payoutId).set({
                     tutorId: testTutorId,
                     amount: 500,
                     currency: 'SAR',
-                    iban: 'SA4410000033084028375921',
+                    status: 'pending'
+                });
+
+                const result = await bankTransferService.initiateBankTransfer({
+                    payoutId,
+                    tutorId: testTutorId,
+                    amount: 500,
+                    currency: 'SAR',
+                    iban: testCase.iban,
                     accountHolder: 'Test Account',
                     bankName: 'Test Bank',
                     country: testCase.country
                 });
 
+                expect(result.success).toBe(true);
                 const transfer = await bankTransferService.getTransferDetails(result.transferId);
                 expect(transfer?.method).toBe(testCase.expected);
             }
