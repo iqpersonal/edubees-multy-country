@@ -36,7 +36,17 @@ function verifyWebhookSignature(req: Request, signature: string, secret: string)
 router.post('/payment-completed', async (req: Request, res: Response): Promise<void> => {
     try {
         const signature = req.headers['x-webhook-signature'] as string;
-        const secret = process.env.PAYMENT_WEBHOOK_SECRET || '';
+        const secret = process.env.PAYMENT_WEBHOOK_SECRET;
+        if (!secret) {
+            logger.error('PAYMENT_WEBHOOK_SECRET not configured');
+            res.status(500).json({ error: 'Webhook secret not configured' });
+            return;
+        }
+        if (!secret) {
+            logger.error('PAYMENT_WEBHOOK_SECRET not configured');
+            res.status(500).json({ error: 'Webhook secret not configured' });
+            return;
+        }
 
         // Verify signature
         if (!verifyWebhookSignature(req, signature, secret)) {

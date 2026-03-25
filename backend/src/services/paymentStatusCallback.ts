@@ -195,7 +195,7 @@ async function sendToWebhook(
  */
 function generateWebhookSignature(callback: PaymentStatusCallback): string {
     const crypto = require('crypto');
-    const secret = process.env.WEBHOOK_SIGNING_SECRET || 'default-secret';
+    const secret = process.env.WEBHOOK_SIGNING_SECRET;
     const payload = JSON.stringify(callback);
 
     return crypto

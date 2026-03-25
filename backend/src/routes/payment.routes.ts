@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { PaymentController } from '../controllers/payment.controller';
-import { verifyAuthToken, verifyAdminRole } from '../middleware/auth.middleware';
+import { authMiddleware as verifyAuthToken, requireAdmin as verifyAdminRole } from '../middleware/auth';
 
 const router = Router();
 const paymentController = new PaymentController();
@@ -9,6 +9,18 @@ const paymentController = new PaymentController();
  * WEBHOOK: Record payment from payment gateway
  */
 router.post('/webhook/payment-success', async (req, res) => {
+    const crypto = require('crypto');
+    const signature = req.headers['x-webhook-signature'] as string;
+    const secret = process.env.PAYMENT_WEBHOOK_SECRET;
+    if (!secret) {
+        return res.status(500).json({ error: 'Webhook secret not configured' });
+    }
+    if (signature) {
+        const hash = crypto.createHmac('sha256', secret).update(JSON.stringify(req.body)).digest('hex');
+        if (hash !== signature) {
+            return res.status(401).json({ error: 'Invalid webhook signature' });
+        }
+    }
     await paymentController.recordPayment(req, res);
 });
 

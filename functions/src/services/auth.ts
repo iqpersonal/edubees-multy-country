@@ -2,8 +2,10 @@ import { firebaseAdmin } from '../config/firebase';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/user';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
-const REFRESH_SECRET = process.env.REFRESH_SECRET || 'dev-refresh-secret';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET environment variable is required');
+const REFRESH_SECRET = process.env.REFRESH_SECRET;
+if (!REFRESH_SECRET) throw new Error('REFRESH_SECRET environment variable is required');
 
 export class AuthService {
   /**
@@ -12,8 +14,13 @@ export class AuthService {
    */
   async loginWithOtp(phoneNumber: string, otp: string): Promise<{ accessToken: string; refreshToken: string; user: User }> {
     // 1. Verify OTP (Mock logic)
-    if (otp !== '123456') { // Dev backdoor
-      // Call SMS provider verification here
+    // OTP verification
+    const isDevMode = process.env.NODE_ENV === 'development';
+    if (!isDevMode) {
+      // TODO: Integrate real SMS OTP verification (Twilio / Firebase Phone Auth)
+      throw new Error('OTP verification not configured for production');
+    }
+    if (isDevMode && otp !== '123456') {
       throw new Error('Invalid OTP');
     }
 
