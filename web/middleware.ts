@@ -6,12 +6,12 @@ import { createRateLimiter } from './lib/api/rate-limit';
  * Helper function to get the rate limit key
  * Uses userId if available, otherwise extracts IP from request
  */
-function getRateLimitKey(userId?: string): string {
+function getRateLimitKey(ipOrUserId: string, userId?: string): string {
   if (userId) {
     return `user:${userId}`;
   }
   // Extract IP from request headers - fallback to IP-based limiting
-  return `ip:unknown`;
+  return `ip:${ipOrUserId}`;
 }
 
 /**
@@ -53,7 +53,7 @@ export async function middleware(request: NextRequest) {
   const ip = getClientIp(request);
 
   // Get rate limit key using IP (can be enhanced to extract userId from auth)
-  const key = getRateLimitKey();
+  const key = getRateLimitKey(ip);
 
   // Check rate limit
   const rateLimitResult = await rateLimiter.isLimited(key);
