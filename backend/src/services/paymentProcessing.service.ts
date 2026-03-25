@@ -48,7 +48,7 @@ export class PaymentProcessingService {
             const tutorAmountBeforeTax = amount - platformAmount;
 
             // 2. Apply tax if applicable
-            const taxRate = this.COMMISSION_CONFIG.taxRates[currency] || 0;
+            const taxRate = this.COMMISSION_CONFIG.taxRates[currency as keyof typeof this.COMMISSION_CONFIG.taxRates] || 0;
             const taxAmount = taxRate > 0 ? Math.round((tutorAmountBeforeTax * taxRate) / 100) : 0;
             const netTutorAmount = tutorAmountBeforeTax - taxAmount;
 
@@ -92,7 +92,7 @@ export class PaymentProcessingService {
             return transactionId;
         } catch (error) {
             console.error('❌ Error recording payment:', error);
-            throw new Error(`Failed to record payment: ${error.message}`);
+            throw new Error(`Failed to record payment: ${(error instanceof Error ? (error instanceof Error ? (error instanceof Error ? error.message : String(error)) : String(error)) : String(error))}`);
         }
     }
 
@@ -133,7 +133,7 @@ export class PaymentProcessingService {
             console.log(`✅ Refund processed: ${transactionId} (${netTutorAmount} refunded from tutor)`);
         } catch (error) {
             console.error('❌ Error processing refund:', error);
-            throw new Error(`Failed to process refund: ${error.message}`);
+            throw new Error(`Failed to process refund: ${(error instanceof Error ? (error instanceof Error ? (error instanceof Error ? error.message : String(error)) : String(error)) : String(error))}`);
         }
     }
 
@@ -148,7 +148,7 @@ export class PaymentProcessingService {
     ): Promise<string> {
         try {
             // 1. Validate minimum amount
-            const minAmount = this.COMMISSION_CONFIG.minimumPayoutAmount[currency];
+            const minAmount = this.COMMISSION_CONFIG.minimumPayoutAmount[currency as keyof typeof this.COMMISSION_CONFIG.minimumPayoutAmount];
             if (!minAmount) {
                 throw new Error(`Unsupported currency: ${currency}`);
             }
@@ -539,7 +539,7 @@ export class PaymentProcessingService {
             const doc = await transaction.get(analyticsRef);
 
             if (doc.exists) {
-                const data = doc.data();
+                const data = doc.data()!;
                 transaction.update(analyticsRef, {
                     totalRevenue: (data.totalRevenue || 0) + totalAmount,
                     totalCommission: (data.totalCommission || 0) + platformAmount,

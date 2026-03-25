@@ -43,3 +43,26 @@ export const authMiddleware = async (req: AuthRequest, res: Response, next: Next
         return res.status(403).json({ error: 'Unauthorized: Invalid token' });
     }
 };
+
+const ROLE_HIERARCHY = {
+    'student': 0,
+    'teacher': 1,
+    'admin': 2,
+    'super-admin': 3,
+};
+
+/** Require minimum role level */
+export const requireRole = (minRole: string) => {
+    return (req: AuthRequest, res: Response, next: NextFunction) => {
+        const userLevel = ROLE_HIERARCHY[req.user?.role as keyof typeof ROLE_HIERARCHY] ?? 0;
+        const requiredLevel = ROLE_HIERARCHY[minRole as keyof typeof ROLE_HIERARCHY] ?? 99;
+
+        if (userLevel < requiredLevel) {
+            return res.status(403).json({ error: 'Forbidden: Insufficient permissions' });
+        }
+        next();
+    };
+};
+
+/** Convenience: require admin or super-admin */
+export const requireAdmin = requireRole('admin');
