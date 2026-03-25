@@ -8,7 +8,7 @@ void main() {
       test('Calculate 20% commission on 100 SAR', () {
         const grossAmount = 100.0;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, equals(20.0));
       });
@@ -16,7 +16,7 @@ void main() {
       test('Calculate 20% commission on 250 AED', () {
         const grossAmount = 250.0;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, equals(50.0));
       });
@@ -24,7 +24,7 @@ void main() {
       test('Calculate 20% commission on 1234.56 KWD', () {
         const grossAmount = 1234.56;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, closeTo(246.912, 0.001));
       });
@@ -32,7 +32,7 @@ void main() {
       test('Handle zero gross amount', () {
         const grossAmount = 0.0;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, equals(0.0));
       });
@@ -40,7 +40,7 @@ void main() {
       test('Handle small amounts (0.01 KWD)', () {
         const grossAmount = 0.01;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, closeTo(0.002, 0.0001));
       });
@@ -48,7 +48,7 @@ void main() {
       test('Calculate with different commission rate (15%)', () {
         const grossAmount = 100.0;
         const commissionRate = 0.15;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, equals(15.0));
       });
@@ -56,7 +56,7 @@ void main() {
       test('Calculate with different commission rate (25%)', () {
         const grossAmount = 100.0;
         const commissionRate = 0.25;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         expect(commission, equals(25.0));
       });
@@ -67,7 +67,7 @@ void main() {
       test('Net amount = Gross - Commission (100 SAR)', () {
         const grossAmount = 100.0;
         const commissionRate = 0.2;
-        final netAmount = grossAmount * (1 - commissionRate);
+        const netAmount = grossAmount * (1 - commissionRate);
         
         expect(netAmount, equals(80.0));
       });
@@ -75,7 +75,7 @@ void main() {
       test('Net amount = Gross - Commission (250 AED)', () {
         const grossAmount = 250.0;
         const commissionRate = 0.2;
-        final netAmount = grossAmount * (1 - commissionRate);
+        const netAmount = grossAmount * (1 - commissionRate);
         
         expect(netAmount, equals(200.0));
       });
@@ -83,7 +83,7 @@ void main() {
       test('Net amount with 15% commission', () {
         const grossAmount = 1000.0;
         const commissionRate = 0.15;
-        final netAmount = grossAmount * (1 - commissionRate);
+        const netAmount = grossAmount * (1 - commissionRate);
         
         expect(netAmount, equals(850.0));
       });
@@ -91,7 +91,7 @@ void main() {
       test('Net amount = Gross when commission is 0%', () {
         const grossAmount = 500.0;
         const commissionRate = 0.0;
-        final netAmount = grossAmount * (1 - commissionRate);
+        const netAmount = grossAmount * (1 - commissionRate);
         
         expect(netAmount, equals(500.0));
       });
@@ -102,7 +102,7 @@ void main() {
       test('Saudi Arabia VAT (5%)', () {
         const taxRate = 0.05; // SA VAT
         const grossAmount = 100.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(5.0));
       });
@@ -110,7 +110,7 @@ void main() {
       test('UAE VAT (5%)', () {
         const taxRate = 0.05; // UAE VAT
         const grossAmount = 100.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(5.0));
       });
@@ -118,7 +118,7 @@ void main() {
       test('Kuwait VAT (0%)', () {
         const taxRate = 0.0; // Kuwait has no VAT
         const grossAmount = 100.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(0.0));
       });
@@ -126,7 +126,7 @@ void main() {
       test('Qatar VAT (0%)', () {
         const taxRate = 0.0; // Qatar has no VAT
         const grossAmount = 100.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(0.0));
       });
@@ -134,7 +134,7 @@ void main() {
       test('Bahrain VAT (0%)', () {
         const taxRate = 0.0; // Bahrain has no VAT
         const grossAmount = 100.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(0.0));
       });
@@ -142,7 +142,7 @@ void main() {
       test('Oman VAT (0%)', () {
         const taxRate = 0.0; // Oman has no VAT
         const grossAmount = 100.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(0.0));
       });
@@ -150,7 +150,7 @@ void main() {
       test('Tax calculation on 1000 AED (5% VAT)', () {
         const taxRate = 0.05;
         const grossAmount = 1000.0;
-        final tax = grossAmount * taxRate;
+        const tax = grossAmount * taxRate;
         
         expect(tax, equals(50.0));
       });
@@ -161,7 +161,7 @@ void main() {
         const grossAmount = 500.0;
         
         for (String country in countries) {
-          final tax = grossAmount * taxRate;
+          const tax = grossAmount * taxRate;
           expect(tax, equals(0.0), reason: '$country should have 0% tax');
         }
       });
@@ -174,9 +174,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.05;
         
-        final commission = grossAmount * commissionRate; // 20
-        final tax = grossAmount * taxRate; // 5
-        final net = grossAmount - commission - tax; // 75
+        const commission = grossAmount * commissionRate; // 20
+        const tax = grossAmount * taxRate; // 5
+        const net = grossAmount - commission - tax; // 75
         
         expect(commission, equals(20.0));
         expect(tax, equals(5.0));
@@ -188,9 +188,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.05;
         
-        final commission = grossAmount * commissionRate; // 200
-        final tax = grossAmount * taxRate; // 50
-        final net = grossAmount - commission - tax; // 750
+        const commission = grossAmount * commissionRate; // 200
+        const tax = grossAmount * taxRate; // 50
+        const net = grossAmount - commission - tax; // 750
         
         expect(commission, equals(200.0));
         expect(tax, equals(50.0));
@@ -202,9 +202,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.0;
         
-        final commission = grossAmount * commissionRate; // 100
-        final tax = grossAmount * taxRate; // 0
-        final net = grossAmount - commission - tax; // 400
+        const commission = grossAmount * commissionRate; // 100
+        const tax = grossAmount * taxRate; // 0
+        const net = grossAmount - commission - tax; // 400
         
         expect(commission, equals(100.0));
         expect(tax, equals(0.0));
@@ -216,9 +216,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.05;
         
-        final commission = grossAmount * commissionRate; // 2000
-        final tax = grossAmount * taxRate; // 500
-        final net = grossAmount - commission - tax; // 7500
+        const commission = grossAmount * commissionRate; // 2000
+        const tax = grossAmount * taxRate; // 500
+        const net = grossAmount - commission - tax; // 7500
         
         expect(commission, equals(2000.0));
         expect(tax, equals(500.0));
@@ -230,9 +230,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.05;
         
-        final commission = grossAmount * commissionRate; // 2
-        final tax = grossAmount * taxRate; // 0.5
-        final net = grossAmount - commission - tax; // 7.5
+        const commission = grossAmount * commissionRate; // 2
+        const tax = grossAmount * taxRate; // 0.5
+        const net = grossAmount - commission - tax; // 7.5
         
         expect(commission, equals(2.0));
         expect(tax, equals(0.5));
@@ -244,9 +244,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.0;
         
-        final commission = grossAmount * commissionRate; // 24.69
-        final tax = grossAmount * taxRate; // 0
-        final net = grossAmount - commission - tax; // 98.76
+        const commission = grossAmount * commissionRate; // 24.69
+        const tax = grossAmount * taxRate; // 0
+        const net = grossAmount - commission - tax; // 98.76
         
         expect(commission, closeTo(24.69, 0.01));
         expect(tax, equals(0.0));
@@ -261,9 +261,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.05;
         
-        final commission = grossAmount * commissionRate;
-        final tax = grossAmount * taxRate;
-        final net = grossAmount - commission - tax;
+        const commission = grossAmount * commissionRate;
+        const tax = grossAmount * taxRate;
+        const net = grossAmount - commission - tax;
         
         expect(commission, equals(0.0));
         expect(tax, equals(0.0));
@@ -273,7 +273,7 @@ void main() {
       test('Rounding: 0.01 KWD with 20% commission', () {
         const grossAmount = 0.01;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
+        const commission = grossAmount * commissionRate;
         
         // Should round properly
         expect(commission, closeTo(0.002, 0.0001));
@@ -284,9 +284,9 @@ void main() {
         const commissionRate = 0.2;
         const taxRate = 0.05;
         
-        final commission = grossAmount * commissionRate;
-        final tax = grossAmount * taxRate;
-        final net = grossAmount - commission - tax;
+        const commission = grossAmount * commissionRate;
+        const tax = grossAmount * taxRate;
+        const net = grossAmount - commission - tax;
         
         expect(commission, equals(200000.0));
         expect(tax, equals(50000.0));
@@ -296,8 +296,8 @@ void main() {
       test('Multiple decimal places: 99.99 AED', () {
         const grossAmount = 99.99;
         const commissionRate = 0.2;
-        final commission = grossAmount * commissionRate;
-        final net = grossAmount - commission;
+        const commission = grossAmount * commissionRate;
+        const net = grossAmount - commission;
         
         expect(commission, closeTo(19.998, 0.001));
         expect(net, closeTo(79.992, 0.001));
@@ -336,7 +336,7 @@ void main() {
       test('Calculate pending balance (total - paid out)', () {
         const totalEarnings = 750.0;
         const paidOut = 400.0;
-        final pendingBalance = totalEarnings - paidOut;
+        const pendingBalance = totalEarnings - paidOut;
         
         expect(pendingBalance, equals(350.0));
       });
@@ -393,7 +393,7 @@ void main() {
       test('Valid payout request (100 <= amount <= balance)', () {
         const pendingBalance = 250.0;
         const requestAmount = 150.0;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isTrue);
       });
@@ -401,7 +401,7 @@ void main() {
       test('Exact minimum payout (100)', () {
         const pendingBalance = 500.0;
         const requestAmount = 100.0;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isTrue);
       });
@@ -409,7 +409,7 @@ void main() {
       test('Exact balance payout', () {
         const pendingBalance = 250.0;
         const requestAmount = 250.0;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isTrue);
       });
@@ -417,7 +417,7 @@ void main() {
       test('Just below minimum (99.99)', () {
         const pendingBalance = 500.0;
         const requestAmount = 99.99;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isFalse);
       });
@@ -425,7 +425,7 @@ void main() {
       test('Just above balance', () {
         const pendingBalance = 250.0;
         const requestAmount = 250.01;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isFalse);
       });
@@ -433,7 +433,7 @@ void main() {
       test('Negative amount', () {
         const pendingBalance = 500.0;
         const requestAmount = -50.0;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isFalse);
       });
@@ -441,7 +441,7 @@ void main() {
       test('Zero amount', () {
         const pendingBalance = 500.0;
         const requestAmount = 0.0;
-        final isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
+        const isValid = requestAmount >= 100.0 && requestAmount <= pendingBalance;
         
         expect(isValid, isFalse);
       });
@@ -551,7 +551,7 @@ void main() {
       test('Calculate commission percentage: 20 out of 100', () {
         const commissionAmount = 20.0;
         const grossAmount = 100.0;
-        final commissionPercentage =
+        const commissionPercentage =
             (commissionAmount / grossAmount) * 100;
         
         expect(commissionPercentage, equals(20.0));
@@ -560,7 +560,7 @@ void main() {
       test('Calculate commission percentage: 50 out of 250', () {
         const commissionAmount = 50.0;
         const grossAmount = 250.0;
-        final commissionPercentage =
+        const commissionPercentage =
             (commissionAmount / grossAmount) * 100;
         
         expect(commissionPercentage, equals(20.0));
@@ -569,7 +569,7 @@ void main() {
       test('Calculate commission percentage: 246.91 out of 1234.56', () {
         const commissionAmount = 246.912;
         const grossAmount = 1234.56;
-        final commissionPercentage =
+        const commissionPercentage =
             (commissionAmount / grossAmount) * 100;
         
         expect(commissionPercentage, closeTo(20.0, 0.1));
@@ -578,7 +578,7 @@ void main() {
       test('Handle zero gross amount (avoid division by zero)', () {
         const commissionAmount = 20.0;
         const grossAmount = 0.0;
-        final commissionPercentage = grossAmount > 0
+        const commissionPercentage = grossAmount > 0
             ? (commissionAmount / grossAmount) * 100
             : 0.0;
         

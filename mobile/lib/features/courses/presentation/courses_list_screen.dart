@@ -136,9 +136,9 @@ class _CoursesListScreenState extends ConsumerState<CoursesListScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Subject',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                       color: Colors.grey,
@@ -179,9 +179,9 @@ class _CoursesListScreenState extends ConsumerState<CoursesListScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'Level',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                       color: Colors.grey,
@@ -321,8 +321,8 @@ class _CourseCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          AppTheme.primaryColor.withOpacity(0.8),
-                          AppTheme.secondaryColor.withOpacity(0.6),
+                          AppTheme.primaryColor.withValues(alpha: 0.8),
+                          AppTheme.secondaryColor.withValues(alpha: 0.6),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(12),

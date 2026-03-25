@@ -8,15 +8,15 @@ class JoinClassScreen extends StatefulWidget {
   final String bookingId;
 
   const JoinClassScreen({
-    Key? key,
+    super.key,
     required this.bookingId,
-  }) : super(key: key);
+  });
 
   @override
-  _JoinClassScreenState createState() => _JoinClassScreenState();
+  JoinClassScreenState createState() => JoinClassScreenState();
 }
 
-class _JoinClassScreenState extends State<JoinClassScreen> {
+class JoinClassScreenState extends State<JoinClassScreen> {
   int? _remoteUid;
   bool _localUserJoined = false;
   late RtcEngine _engine;

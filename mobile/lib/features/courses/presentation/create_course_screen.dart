@@ -101,7 +101,7 @@ class _CreateCourseScreenState extends State<CreateCourseScreen> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      value: _level,
+                      initialValue: _level,
                       decoration: InputDecoration(
                         labelText: 'Level',
                         prefixIcon: const Icon(Icons.show_chart, color: Color(0xFF64748B)),

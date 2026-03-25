@@ -40,15 +40,15 @@ class TutorHomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-          SliverToBoxAdapter(
+          const SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+              padding: EdgeInsets.fromLTRB(20, 16, 20, 12),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     'Quick Actions',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF1E293B),
@@ -79,7 +79,7 @@ class TutorHomeScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.green.withOpacity(0.3),
+                            color: Colors.green.withValues(alpha: 0.3),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -92,22 +92,22 @@ class TutorHomeScreen extends ConsumerWidget {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Icon(Icons.wallet, color: Colors.white, size: 24),
                           ),
-                          Column(
+                          const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'View',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.white70,
                                 ),
                               ),
-                              const Text(
+                              Text(
                                 'Earnings',
                                 style: TextStyle(
                                   fontSize: 18,
@@ -137,7 +137,7 @@ class TutorHomeScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.blue.withOpacity(0.3),
+                            color: Colors.blue.withValues(alpha: 0.3),
                             blurRadius: 10,
                             offset: const Offset(0, 4),
                           ),
@@ -150,22 +150,22 @@ class TutorHomeScreen extends ConsumerWidget {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Icon(Icons.calendar_month, color: Colors.white, size: 24),
                           ),
-                          Column(
+                          const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'Set',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.white70,
                                 ),
                               ),
-                              const Text(
+                              Text(
                                 'Availability',
                                 style: TextStyle(
                                   fontSize: 18,
@@ -238,7 +238,7 @@ class TutorHomeScreen extends ConsumerWidget {
                 top: -20,
                 child: CircleAvatar(
                   radius: 60,
-                  backgroundColor: Colors.white.withOpacity(0.05),
+                  backgroundColor: Colors.white.withValues(alpha: 0.05),
                 ),
               ),
               Padding(
@@ -250,7 +250,7 @@ class TutorHomeScreen extends ConsumerWidget {
                       Text(
                         l10n.welcomeBack,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 16,
                       ),
                     ),
@@ -381,7 +381,7 @@ class TutorHomeScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -398,10 +398,10 @@ class TutorHomeScreen extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: isNext ? AppTheme.primaryColor.withOpacity(0.1) : Colors.grey.shade50,
+                    color: isNext ? AppTheme.primaryColor.withValues(alpha: 0.1) : Colors.grey.shade50,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: isNext ? AppTheme.primaryColor.withOpacity(0.2) : Colors.transparent
+                      color: isNext ? AppTheme.primaryColor.withValues(alpha: 0.2) : Colors.transparent
                     ),
                   ),
                   child: Column(

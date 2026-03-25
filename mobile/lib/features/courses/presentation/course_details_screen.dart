@@ -164,7 +164,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       // Get current user ID (from Firebase Auth)
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) {
-        if (mounted) {
+        if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(l10n.pleaseLoginFirst)),
           );
@@ -182,7 +182,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
         'progress': 0,
       });
 
-      if (mounted) {
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.enrollmentSuccess),
@@ -193,7 +193,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
         // context.go('/dashboard/courses');
       }
     } catch (e) {
-      if (mounted) {
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${l10n.enrollmentError}: ${e.toString()}'),
@@ -202,7 +202,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
         );
       }
     } finally {
-      if (mounted) {
+      if (context.mounted) {
         setState(() => _isEnrolling = false);
       }
     }

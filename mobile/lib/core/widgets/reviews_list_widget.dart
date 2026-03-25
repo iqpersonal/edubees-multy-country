@@ -7,10 +7,10 @@ class ReviewsListWidget extends StatelessWidget {
   final ReviewStats stats;
 
   const ReviewsListWidget({
-    Key? key,
+    super.key,
     required this.reviews,
     required this.stats,
-  }) : super(key: key);
+  });
 
   double _getProgressPercentage(int count) {
     if (stats.totalReviews == 0) return 0;

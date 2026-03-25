@@ -6,9 +6,9 @@ class ReviewFormDialog extends StatefulWidget {
   final String tutorId;
 
   const ReviewFormDialog({
-    Key? key,
+    super.key,
     required this.tutorId,
-  }) : super(key: key);
+  });
 
   @override
   State<ReviewFormDialog> createState() => _ReviewFormDialogState();

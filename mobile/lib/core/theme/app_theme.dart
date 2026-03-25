@@ -20,7 +20,6 @@ class AppTheme {
         primary: primaryColor,
         secondary: secondaryColor,
         surface: surface,
-        background: background,
       ),
       scaffoldBackgroundColor: background,
       textTheme: GoogleFonts.interTextTheme().copyWith(

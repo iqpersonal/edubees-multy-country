@@ -94,7 +94,7 @@ class _TutorProfileScreenState extends State<TutorProfileScreen> {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${l10n.errorLoadingProfile(e.toString())}')),
+          SnackBar(content: Text(l10n.errorLoadingProfile(e.toString()))),
         );
       }
     } finally {
@@ -146,7 +146,7 @@ class _TutorProfileScreenState extends State<TutorProfileScreen> {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${l10n.errorLoadingProfile(e.toString())}')),
+          SnackBar(content: Text(l10n.errorLoadingProfile(e.toString()))),
         );
       }
     } finally {
@@ -399,7 +399,7 @@ class _TutorProfileScreenState extends State<TutorProfileScreen> {
                                         horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
                                   color: AppTheme.primaryColor
-                                      .withOpacity(0.1),
+                                      .withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
