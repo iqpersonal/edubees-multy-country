@@ -1,0 +1,18 @@
+{
+  "name": "data",
+  "version": "1.0.0",
+  "description": "Place the target Firebase project's `serviceAccountKey.json` at `backend/serviceAccountKey.json` (do not commit) and run:",
+  "main": "seedSyllabus.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0"
+  }
+}

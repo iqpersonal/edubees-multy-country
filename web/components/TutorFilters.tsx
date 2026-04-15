@@ -1,18 +1,17 @@
 ﻿"use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
 import { useState, useCallback, useEffect } from "react";
 import { Search, X, ChevronDown } from "lucide-react";
 
-export const CURRICULUMS = ["IB", "GCSE", "AP", "CBSE", "IGCSE", "A-Level", "SAT", "ACT"];
+export const CURRICULUMS = ["CBSE", "ICSE", "Kerala State Board", "IB", "IGCSE"];
 export const LANGUAGES = [
   "English",
-  "Spanish",
-  "French",
-  "German",
-  "Chinese",
-  "Arabic",
+  "Malayalam",
+  "Tamil",
+  "Kannada",
+  "Telugu",
+  "Urdu",
   "Hindi",
   "Japanese",
 ];
@@ -23,8 +22,6 @@ interface TutorFiltersProps {
 }
 
 export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
-  const t = useTranslations("tutors.filters");
-  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -63,7 +60,7 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
     if (teachingPreference) params.append("teachingPreference", teachingPreference);
     if (sortBy) params.append("sortBy", sortBy);
 
-    router.push(`/${locale}/tutors?${params.toString()}`);
+    router.push(`/tutors?${params.toString()}`);
     onFiltersChange?.({
       search,
       curriculums: selectedCurriculums,
@@ -84,7 +81,6 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
     teachingPreference,
     sortBy,
     router,
-    locale,
     onFiltersChange,
   ]);
 
@@ -133,27 +129,27 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
   return (
     <aside className="bg-white rounded-lg border border-gray-200 p-6 max-h-fit sticky top-4">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-lg font-semibold text-gray-900">{t("title")}</h2>
+        <h2 className="text-lg font-semibold text-gray-900">Filters</h2>
         {hasActiveFilters && (
           <button
             onClick={resetFilters}
             className="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
           >
             <X className="w-4 h-4" />
-            {t("reset")}
+            Reset
           </button>
         )}
       </div>
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t("search")}
+          Search
         </label>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
-            placeholder={t("searchPlaceholder")}
+            placeholder="Search tutors..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
@@ -163,24 +159,24 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          {t("sortBy")}
+          Sort By
         </label>
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
         >
-          <option value="popular">{t("sortPopular")}</option>
-          <option value="rated">{t("sortHighestRated")}</option>
-          <option value="price">{t("sortLowestPrice")}</option>
-          <option value="experience">{t("sortMostExperience")}</option>
+          <option value="popular">Most Popular</option>
+          <option value="rated">Highest Rated</option>
+          <option value="price">Lowest Price</option>
+          <option value="experience">Most Experience</option>
         </select>
       </div>
 
       <hr className="my-6" />
 
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">{t("curriculum")}</h3>
+        <h3 className="text-sm font-semibold text-gray-900 mb-3">Curriculum</h3>
         <div className="space-y-2">
           {CURRICULUMS.map((curriculum) => (
             <label
@@ -202,7 +198,7 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
       <hr className="my-6" />
 
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">{t("languages")}</h3>
+        <h3 className="text-sm font-semibold text-gray-900 mb-3">Languages</h3>
         <div className="space-y-2">
           {LANGUAGES.map((language) => (
             <label
@@ -224,11 +220,11 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
       <hr className="my-6" />
 
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">{t("priceRange")}</h3>
+        <h3 className="text-sm font-semibold text-gray-900 mb-3">Price Range</h3>
         <div className="space-y-3">
           <div>
             <label className="text-xs text-gray-600">
-              {t("minPrice")}: ${priceRange.min}
+              Min Price: {"₹"}{priceRange.min}
             </label>
             <input
               type="range"
@@ -246,7 +242,7 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
           </div>
           <div>
             <label className="text-xs text-gray-600">
-              {t("maxPrice")}: ${priceRange.max}
+              Max Price: {"₹"}{priceRange.max}
             </label>
             <input
               type="range"
@@ -268,10 +264,10 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
       <hr className="my-6" />
 
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">{t("minExperience")}</h3>
+        <h3 className="text-sm font-semibold text-gray-900 mb-3">Minimum Experience</h3>
         <div>
           <label className="text-xs text-gray-600">
-            {t("years")}: {experience.min}+
+            Years: {experience.min}+
           </label>
           <input
             type="range"
@@ -287,13 +283,13 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
       <hr className="my-6" />
 
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-3">{t("minRating")}</h3>
+        <h3 className="text-sm font-semibold text-gray-900 mb-3">Minimum Rating</h3>
         <select
           value={rating}
           onChange={(e) => setRating(parseFloat(e.target.value))}
           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
         >
-          <option value="0">{t("allRatings")}</option>
+          <option value="0">All Ratings</option>
           <option value="4">4+ </option>
           <option value="4.5">4.5+ </option>
         </select>
@@ -303,17 +299,17 @@ export function TutorFilters({ onFiltersChange }: TutorFiltersProps) {
 
       <div>
         <h3 className="text-sm font-semibold text-gray-900 mb-3">
-          {t("teachingPreference")}
+          Teaching Preference
         </h3>
         <select
           value={teachingPreference}
           onChange={(e) => setTeachingPreference(e.target.value)}
           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
         >
-          <option value="">{t("allPreferences")}</option>
-          <option value="individual">{t("individual")}</option>
-          <option value="group">{t("group")}</option>
-          <option value="both">{t("both")}</option>
+          <option value="">All Preferences</option>
+          <option value="individual">Individual</option>
+          <option value="group">Group</option>
+          <option value="both">Both</option>
         </select>
       </div>
     </aside>

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * API Authentication Middleware & Validation
  * Provides utilities for securing API routes with authentication, rate limiting, and input validation
  */
@@ -240,7 +240,7 @@ export interface UserObject {
 
 export function validateUser(user: UserObject): UserValidation {
   const errors: string[] = [];
-  const sanitized: UserValidation['sanitized'] = {} as any;
+  const sanitized: NonNullable<UserValidation['sanitized']> = {};
 
   // Validate email if provided
   if (user.email) {

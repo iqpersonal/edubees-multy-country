@@ -1,4 +1,4 @@
-# talimi_mobile
+# edubees_mobile
 
 A new Flutter project.
 

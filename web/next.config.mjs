@@ -1,7 +1,3 @@
-﻿import createNextIntlPlugin from 'next-intl/plugin';
-
-const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
@@ -9,8 +5,8 @@ const nextConfig = {
     unoptimized: true,
   },
   turbopack: {
-    root: '.',  // THIS is the project root
+    root: '.',
   },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;

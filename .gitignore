@@ -45,3 +45,6 @@ functions/serviceAccountKey.json
 web/.env.local
 backend/.env
 functions/.env
+
+# Firebase Admin SDK key files
+*firebase-adminsdk*.json

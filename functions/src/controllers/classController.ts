@@ -1,6 +1,18 @@
-import { Request, Response } from 'express';
+﻿import { Request, Response } from 'express';
 import { firebaseAdmin } from '../config/firebase';
 import { RtcTokenBuilder, RtcRole } from 'agora-access-token';
+import crypto from 'crypto';
+
+// Agora webhook signature verification
+function verifyAgoraSignature(req: Request): boolean {
+    const signature = req.headers['agora-signature'] as string;
+    const secret = process.env.AGORA_APP_CERTIFICATE;
+    if (!signature || !secret) return false;
+
+    const body = JSON.stringify(req.body);
+    const expected = crypto.createHmac('sha256', secret).update(body).digest('hex');
+    return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+}
 
 export class ClassController {
     /**
@@ -9,6 +21,10 @@ export class ClassController {
     async joinClass(req: Request, res: Response) {
         const { bookingId } = req.params;
         const userId = (req as any).user.userId; // From Auth Middleware
+
+        if (!bookingId || typeof bookingId !== 'string' || bookingId.length > 128) {
+            return res.status(400).json({ error: 'Invalid booking ID' });
+        }
 
         const db = firebaseAdmin.firestore();
         const bookingDoc = await db.collection('bookings').doc(bookingId).get();
@@ -19,14 +35,10 @@ export class ClassController {
 
         const booking = bookingDoc.data();
 
-        // Verify user is participant (Skip for demo/test bookings)
-        if (!bookingId.startsWith('demo_booking_')) {
-            if (booking?.studentId !== userId && booking?.tutorId !== userId) {
-                console.log(`Unauthorized Join Attempt: User ${userId} is not Student ${booking?.studentId} or Tutor ${booking?.tutorId}`);
-                return res.status(403).json({
-                    error: `Unauthorized: User ${userId} != Student ${booking?.studentId}`
-                });
-            }
+        // Verify user is participant — generic error to prevent info leakage
+        if (booking?.studentId !== userId && booking?.tutorId !== userId) {
+            console.warn(`Unauthorized class join attempt for booking ${bookingId}`);
+            return res.status(403).json({ error: 'Unauthorized' });
         }
 
         // Generate Agora Token
@@ -39,20 +51,13 @@ export class ClassController {
         }
 
         const channelName = bookingId;
-        // UIDs: 
-        // 0 for web (let Agora assign) or a numeric hash of userId?
-        // Mobile app sends uid 0 in joinChannel usually.
-        // For simplicity and to match the mobile join logic (which might use int uid),
-        // let's use 0 for now or a consistent mapping. 
-        // Ideally we map userId (string) to a 32-bit int.
 
-        // Simple hash to int
+        // Simple hash to int for Agora UID
         let intUid = 0;
         for (let i = 0; i < userId.length; i++) {
             intUid = ((intUid << 5) - intUid) + userId.charCodeAt(i);
             intUid |= 0;
         }
-        // Ensure positive
         intUid = Math.abs(intUid);
 
         // Token validity time
@@ -79,17 +84,37 @@ export class ClassController {
     }
 
     /**
-     * Webhook or endpoint to save recording details after class ends.
+     * Webhook endpoint to save recording details after class ends.
+     * Requires Agora webhook signature verification.
      */
     async handleRecordingCallback(req: Request, res: Response) {
+        // Verify webhook authenticity
+        if (!verifyAgoraSignature(req)) {
+            console.warn('Recording callback: invalid signature');
+            return res.status(401).json({ error: 'Invalid webhook signature' });
+        }
+
         const { channelName, fileUrl, duration } = req.body;
 
-        // channelName is usually the bookingId in our logic
+        if (!channelName || typeof channelName !== 'string') {
+            return res.status(400).json({ error: 'Invalid channel name' });
+        }
+
+        if (!fileUrl || typeof fileUrl !== 'string' || !fileUrl.startsWith('https://')) {
+            return res.status(400).json({ error: 'Invalid file URL' });
+        }
+
         const bookingId = channelName;
+
+        // Verify booking exists before updating
+        const bookingDoc = await firebaseAdmin.firestore().collection('bookings').doc(bookingId).get();
+        if (!bookingDoc.exists) {
+            return res.status(404).json({ error: 'Booking not found' });
+        }
 
         await firebaseAdmin.firestore().collection('bookings').doc(bookingId).update({
             recordingUrl: fileUrl,
-            recordingDuration: duration,
+            recordingDuration: typeof duration === 'number' ? duration : 0,
             status: 'completed'
         });
 

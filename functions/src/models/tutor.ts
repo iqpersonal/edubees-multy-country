@@ -1,4 +1,4 @@
-import { User } from './user';
+﻿import { User, CreatorProfile } from './user';
 
 export interface Tutor extends User {
     bio: string;
@@ -7,6 +7,8 @@ export interface Tutor extends User {
     currency: string;
     rating: number;
     availability: AvailabilitySlot[];
+    // Creator profile (populated when role === 'creator')
+    creatorProfile?: CreatorProfile;
 }
 
 export interface AvailabilitySlot {

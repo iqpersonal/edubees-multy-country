@@ -23,19 +23,19 @@ export const authMiddleware = async (req: AuthRequest, res: Response, next: Next
     try {
         const decodedToken = await firebaseAdmin.auth().verifyIdToken(token);
 
-        // In a real app, you might look up the user in Firestore to get their role
-        // For now, we'll try to get it from custom claims or default to 'student'
-        // or fetch it from the 'users' collection if needed.
-
-        // Let's fetch the user role from Firestore to be consistent with our seed data
-        const userDoc = await firebaseAdmin.firestore().collection('users').doc(decodedToken.uid).get();
-        const userData = userDoc.data();
+        // Prefer role from custom claims (secure, server-set only).
+        // Fall back to Firestore lookup only if claims not yet synced.
+        let role = decodedToken.role as string | undefined;
+        if (!role) {
+            const userDoc = await firebaseAdmin.firestore().collection('users').doc(decodedToken.uid).get();
+            role = userDoc.data()?.role || 'student';
+        }
 
         req.user = {
             userId: decodedToken.uid,
             email: decodedToken.email,
             phone_number: decodedToken.phone_number,
-            role: userData?.role || 'student' // Default to student if not found
+            role
         };
 
         next();

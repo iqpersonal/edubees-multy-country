@@ -16,8 +16,8 @@ export interface FilterOptions {
     curriculum: string[];
 }
 
-const SUBJECTS = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Arabic', 'English', 'Islamic Studies'];
-const CURRICULUMS = ['Saudi National', 'IGCSE', 'IB', 'American'];
+const SUBJECTS = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Hindi', 'English', 'Social Science'];
+const CURRICULUMS = ['CBSE', 'ICSE', 'Kerala State Board', 'IB'];
 
 export default function SearchFilters({ onSearch, onFilter }: SearchFiltersProps) {
     const [searchQuery, setSearchQuery] = useState('');
@@ -197,7 +197,7 @@ export default function SearchFilters({ onSearch, onFilter }: SearchFiltersProps
                         {/* Maximum Price */}
                         <div>
                             <label className="block text-sm font-semibold text-slate-700 mb-3">
-                                Maximum Price (SAR/hr)
+                                Maximum Price (INR/hr)
                             </label>
                             <div className="flex items-center gap-4">
                                 <input

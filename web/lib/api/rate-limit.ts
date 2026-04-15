@@ -183,6 +183,7 @@ async function initRedis(): Promise<void> {
     }
 
     // Dynamically import redis if available
+    // @ts-ignore - redis is an optional dependency
     const redis = await import('redis');
     redisClient = redis.createClient({ url: redisUrl });
 
@@ -196,12 +197,9 @@ async function initRedis(): Promise<void> {
     });
 
     redisClient.on('reconnecting', () => {
-      console.log('Redis reconnecting...');
     });
 
-    console.log('Redis rate limiter initialized');
   } catch (error) {
-    console.warn('Redis not available, using in-memory rate limiter:', error);
     redisAvailable = false;
   }
 }
@@ -216,11 +214,9 @@ export async function createRateLimiter(
   await initRedis();
 
   if (redisAvailable && redisClient) {
-    console.log('Using Redis rate limiter for tier: ' + tier);
     return new RedisRateLimiter(redisClient, tier);
   }
 
-  console.log('Using in-memory rate limiter for tier: ' + tier);
   return new InMemoryRateLimiter(tier);
 }
 
@@ -267,7 +263,6 @@ export async function shutdownRateLimiter(): Promise<void> {
       await redisClient.quit();
       redisClient = null;
       redisAvailable = false;
-      console.log('Rate limiter shutdown complete');
     } catch (error) {
       console.error('Error shutting down rate limiter:', error);
     }

@@ -8,7 +8,7 @@ const config: Config = {
         extend: {
             colors: {
                 primary: {
-                    DEFAULT: "#006d5b", // Saudi Green
+                    DEFAULT: "#006d5b", // EduBees Green
                     dark: "#004d40",
                     light: "#4db6ac",
                 },

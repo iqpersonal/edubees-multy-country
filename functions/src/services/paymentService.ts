@@ -7,7 +7,6 @@ export class PaymentService {
         // SAR + Mada -> Moyasar or PayTabs
         // AED -> Stripe or Telr
 
-        console.log(`Initiating ${amount} ${currency} payment via ${method} for user ${userId}`);
 
         // Mock Gateway Response
         return {

@@ -20,7 +20,8 @@ export function useTutors() {
     return useQuery({
         queryKey: ['tutors'],
         queryFn: async () => {
-            const q = query(collection(db, 'users'), where('role', '==', 'tutor'));
+            // Query both 'tutor' and 'teacher' roles for compatibility
+            const q = query(collection(db, 'users'), where('role', 'in', ['tutor', 'teacher']));
             const snapshot = await getDocs(q);
             return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         },
@@ -46,7 +47,7 @@ export function useCourses() {
     return useQuery({
         queryKey: ['courses'],
         queryFn: async () => {
-            const snapshot = await getDocs(collection(db, 'courses'));
+            const snapshot = await getDocs(collection(db, 'classes'));
             return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         },
     });
@@ -57,7 +58,7 @@ export function useCourse(courseId: string | undefined) {
         queryKey: ['course', courseId],
         queryFn: async () => {
             if (!courseId) throw new Error('Course ID required');
-            const docRef = doc(db, 'courses', courseId);
+            const docRef = doc(db, 'classes', courseId);
             const docSnap = await getDoc(docRef);
             if (!docSnap.exists()) throw new Error('Course not found');
             return { id: docSnap.id, ...docSnap.data() };

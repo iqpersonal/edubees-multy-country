@@ -23,9 +23,12 @@ export async function POST(request: NextRequest) {
   try {
     // PHASE 2.4.1: Require Firebase authentication
     const token = extractToken(request);
-    const authContext = await verifyIdToken(token);
+    if (!token) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    const authResult = await verifyIdToken(token);
 
-    if (!authContext.isAuthenticated) {
+    if (authResult.error || !authResult.context?.isAuthenticated) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
@@ -69,15 +72,6 @@ export async function POST(request: NextRequest) {
     }
 
     const { name: sanitizedName, email: sanitizedEmail } = emailValidation.sanitized!;
-
-    // PHASE 2.4.6: Log email sends for audit trail
-    console.log('[Email Audit]', {
-      userId: authContext.userId,
-      userEmail: authContext.email,
-      recipientEmail: sanitizedEmail,
-      timestamp: new Date().toISOString(),
-      action: 'application_confirmation_sent',
-    });
 
     // Create transporter with validated config
     const transporter = nodemailer.createTransport({
@@ -130,13 +124,6 @@ export async function POST(request: NextRequest) {
             '</pre>',
         });
 
-        // Success - log successful send
-        console.log('[Email Success]', {
-          userId: authContext.userId,
-          recipientEmail: sanitizedEmail,
-          timestamp: new Date().toISOString(),
-        });
-
         return NextResponse.json(
           { message: 'Confirmation email sent successfully' },
           { status: 200 }
@@ -154,7 +141,7 @@ export async function POST(request: NextRequest) {
 
     // All retries failed
     console.error('[Email Failure]', {
-      userId: authContext.userId,
+      userId: authResult.context?.userId,
       recipientEmail: sanitizedEmail,
       error: lastError?.message,
       timestamp: new Date().toISOString(),

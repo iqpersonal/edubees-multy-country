@@ -1,4 +1,4 @@
-rules_version = '2';
+﻿rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -14,41 +14,78 @@ service cloud.firestore {
     function isTeacher() {
       return hasRole('teacher') || isAdmin();
     }
+    function isCreator() {
+      return hasRole('creator') || isTeacher();
+    }
 
-    // Users: authenticated read; owner write; super-admin can update any
+    // Users: authenticated read (public profiles split below); owner can update profile (NOT role/wallet); super-admin full
     match /users/{uid} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['role', 'isVerified', 'walletBalance']);
       allow update: if isSuperAdmin();
+      allow delete: if isSuperAdmin();
 
       match /availability/{slotId} {
-        allow read: if request.auth != null;
+        allow read: if true;
         allow write: if request.auth != null && request.auth.uid == uid;
+        // Allow students to mark a slot as booked during booking
+        allow update: if request.auth != null
+          && resource.data.isBooked == false
+          && request.resource.data.isBooked == true
+          && request.resource.data.bookedBy == request.auth.uid;
       }
     }
 
-    // Classes: public read, teachers create, owner/admin update
-    match /classes/{classId} {
-      allow read: if true;
-      allow create: if isTeacher();
-      allow update, delete: if request.auth != null && (
-        request.auth.uid == resource.data.teacherId || isAdmin()
-      );
+    // Deny all client access to user_secrets (admin SDK only)
+    match /user_secrets/{uid} {
+      allow read, write: if false;
     }
 
-    // Bookings: authenticated create, participants read/update
+    // Classes: public read, teachers/creators create, owner/admin update/delete, students enroll
+    match /classes/{classId} {
+      allow read: if true;
+      allow create: if isCreator();
+      allow delete: if request.auth != null && (
+        request.auth.uid == resource.data.teacherId || isAdmin()
+      );
+      allow update: if request.auth != null && (
+        request.auth.uid == resource.data.teacherId || isAdmin()
+      );
+      // Allow authenticated students to enroll (only enrolledStudents + enrolledCount)
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['enrolledStudents', 'enrolledCount']);
+    }
+
+    // Bookings: validated create, participants read, restricted updates
     match /bookings/{bookingId} {
-      allow create: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.studentId == request.auth.uid;
       allow read: if request.auth != null && (
         request.auth.uid == resource.data.studentId
         || request.auth.uid == resource.data.tutorId
         || isAdmin()
       );
-      allow update: if request.auth != null && (
-        request.auth.uid == resource.data.studentId
-        || request.auth.uid == resource.data.tutorId
-        || isAdmin()
-      );
+      // Students can only: cancel (pending_payment->cancelled) or initiate payment (pending_payment->awaiting_confirmation)
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.studentId
+        && (
+          (resource.data.status == 'pending_payment' && request.resource.data.status == 'cancelled')
+          || (resource.data.status == 'pending_payment' && request.resource.data.status == 'awaiting_confirmation')
+        );
+      // Tutors can: accept (awaiting_confirmation->confirmed), complete, or decline
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.tutorId
+        && (
+          (resource.data.status == 'awaiting_confirmation' && request.resource.data.status == 'confirmed')
+          || (resource.data.status == 'confirmed' && request.resource.data.status == 'completed')
+          || (resource.data.status in ['pending_payment', 'awaiting_confirmation'] && request.resource.data.status == 'cancelled')
+        );
+      // Admins can do anything
+      allow update: if isAdmin();
     }
 
     // Syllabus: authenticated read, admin write
@@ -77,7 +114,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Payment transactions: tutor/admin read, admin write
+    // Payment transactions: tutor/creator/admin read, admin write
     match /paymentTransactions/{txnId} {
       allow read: if request.auth != null && (
         request.auth.uid == resource.data.tutorId || isAdmin()
@@ -85,35 +122,82 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Tutor payouts: tutor/admin read, authenticated create, admin update
+    // Tutor payouts: tutor/creator/admin read, owner create (must match tutorId), admin update
     match /tutorPayouts/{payoutId} {
       allow read: if request.auth != null && (
         request.auth.uid == resource.data.tutorId || isAdmin()
       );
-      allow create: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.tutorId == request.auth.uid;
       allow update: if isAdmin();
     }
 
-    // Teacher applications: authenticated create, admin read/update
+    // Teacher/Creator applications: authenticated create, admin read/update
     match /teacher_applications/{appId} {
       allow create: if request.auth != null;
       allow read: if isAdmin();
       allow update: if isAdmin();
     }
 
-    // Courses: public read, teachers write
+    // Courses: public read, creator create, owner/admin update/delete
     match /courses/{courseId} {
       allow read: if true;
-      allow write: if isTeacher();
+      allow create: if isCreator();
+      allow update, delete: if request.auth != null && (
+        request.auth.uid == resource.data.creatorId || request.auth.uid == resource.data.tutorId || isAdmin()
+      );
+
+      // Sections: public read, course creator write
+      match /sections/{sectionId} {
+        allow read: if true;
+        allow write: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/courses/$(courseId)).data.creatorId || isAdmin()
+        );
+
+        // Lessons: public read (for free), course creator write
+        match /lessons/{lessonId} {
+          allow read: if true;
+          allow write: if request.auth != null && (
+            request.auth.uid == get(/databases/$(database)/documents/courses/$(courseId)).data.creatorId || isAdmin()
+          );
+
+          // Submissions: owner create/read, course creator read/update (for grading)
+          match /submissions/{userId} {
+            allow create: if request.auth != null && request.auth.uid == userId;
+            allow read: if request.auth != null && (
+              request.auth.uid == userId
+              || request.auth.uid == get(/databases/$(database)/documents/courses/$(courseId)).data.creatorId
+              || isAdmin()
+            );
+            allow update: if request.auth != null && (
+              request.auth.uid == get(/databases/$(database)/documents/courses/$(courseId)).data.creatorId
+              || isAdmin()
+            );
+          }
+        }
+      }
+
+      // Enrollments: owner read/create, course creator read, admin full
+      match /enrollments/{userId} {
+        allow read: if request.auth != null && (
+          request.auth.uid == userId
+          || request.auth.uid == get(/databases/$(database)/documents/courses/$(courseId)).data.creatorId
+          || isAdmin()
+        );
+        allow create: if request.auth != null && request.auth.uid == userId;
+        allow update: if request.auth != null && (
+          request.auth.uid == userId || isAdmin()
+        );
+      }
     }
 
-    // Recordings: authenticated read, teachers write
+    // Recordings: authenticated read, teachers/creators write
     match /recordings/{recordingId} {
       allow read: if request.auth != null;
-      allow write: if isTeacher();
+      allow write: if isCreator();
     }
 
-    // Instructor profiles: public read, owner create/update, admin delete
+    // Instructor/Creator profiles: public read, owner create/update, admin delete
     match /profiles/{uid} {
       allow read: if true;
       allow create: if request.auth != null && request.auth.uid == uid;
@@ -121,10 +205,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Reviews: public read, authenticated create, owner update, admin delete
+    // Reviews: public read, validated create (studentId must match), owner update, admin delete
     match /reviews/{reviewId} {
       allow read: if true;
-      allow create: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.studentId == request.auth.uid;
       allow update: if request.auth != null && request.auth.uid == resource.data.studentId;
       allow delete: if isAdmin();
     }
@@ -151,6 +236,181 @@ service cloud.firestore {
     match /platformCommissions/{docId} {
       allow read: if isAdmin();
       allow write: if isAdmin();
+    }
+
+    // --- Phase 1: Creator Economy Collections ---
+
+    // Creator subscriptions: owner read/create, admin full
+    match /creatorSubscriptions/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Platform plans: public read, super-admin write
+    match /platformPlans/{planId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+    // --- Phase 3: Community Platform Collections ---
+
+    match /communities/{communityId} {
+      allow read: if true;
+      allow create: if isCreator();
+      allow update, delete: if request.auth != null && (
+        request.auth.uid == resource.data.creatorId || isAdmin()
+      );
+
+      match /members/{userId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.auth.uid == userId;
+        allow update: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId || isAdmin()
+        );
+        allow delete: if request.auth != null && (
+          request.auth.uid == userId
+          || request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId
+          || isAdmin()
+        );
+      }
+
+      match /posts/{postId} {
+        allow read: if true;
+        allow create: if request.auth != null;
+        allow update: if request.auth != null && (
+          request.auth.uid == resource.data.authorId
+          || request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId
+          || isAdmin()
+        );
+        allow delete: if request.auth != null && (
+          request.auth.uid == resource.data.authorId
+          || request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId
+          || isAdmin()
+        );
+
+        match /comments/{commentId} {
+          allow read: if true;
+          allow create: if request.auth != null;
+          allow delete: if request.auth != null && (
+            request.auth.uid == resource.data.authorId || isAdmin()
+          );
+        }
+
+        match /likes/{userId} {
+          allow read: if true;
+          allow create, delete: if request.auth != null && request.auth.uid == userId;
+        }
+      }
+
+      match /rooms/{roomId} {
+        allow read: if request.auth != null;
+        allow create, update, delete: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId || isAdmin()
+        );
+
+        match /messages/{messageId} {
+          allow read: if request.auth != null;
+          allow create: if request.auth != null;
+        }
+      }
+
+      match /reports/{reportId} {
+        allow create: if request.auth != null;
+        allow read: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId || isAdmin()
+        );
+      }
+
+      match /banned/{userId} {
+        allow read: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId || isAdmin()
+        );
+        allow write: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.creatorId || isAdmin()
+        );
+      }
+    }
+
+    match /directMessages/{conversationId} {
+      allow read: if request.auth != null && request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null && request.auth.uid in request.resource.data.participants;
+      allow update: if request.auth != null && request.auth.uid in resource.data.participants;
+
+      match /messages/{messageId} {
+        allow read: if request.auth != null && request.auth.uid in get(/databases/$(database)/documents/directMessages/$(conversationId)).data.participants;
+        allow create: if request.auth != null && request.auth.uid in get(/databases/$(database)/documents/directMessages/$(conversationId)).data.participants;
+      }
+    }
+
+    // ── Workshops ──
+    match /workshops/{workshopId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.token.role in ['creator', 'admin', 'super-admin'];
+      allow update: if request.auth != null && (
+        request.auth.uid == resource.data.creatorId || isAdmin()
+      );
+      allow delete: if request.auth != null && (
+        request.auth.uid == resource.data.creatorId || isAdmin()
+      );
+
+      match /registrations/{userId} {
+        allow read: if request.auth != null && (
+          request.auth.uid == userId
+          || request.auth.uid == get(/databases/$(database)/documents/workshops/$(workshopId)).data.creatorId
+          || isAdmin()
+        );
+        allow create: if request.auth != null && request.auth.uid == userId;
+        allow delete: if request.auth != null && request.auth.uid == userId;
+        allow update: if request.auth != null && (
+          request.auth.uid == get(/databases/$(database)/documents/workshops/$(workshopId)).data.creatorId
+          || isAdmin()
+        );
+      }
+    }
+
+    // ── Membership Plans ──
+    match /membershipPlans/{planId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.token.role in ['creator', 'admin', 'super-admin'];
+      allow update, delete: if request.auth != null && (
+        request.auth.uid == resource.data.creatorId || isAdmin()
+      );
+    }
+
+    // ── Memberships (subscriptions) ──
+    match /memberships/{membershipId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == resource.data.userId
+        || request.auth.uid == resource.data.creatorId
+        || isAdmin()
+      );
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow update: if request.auth != null && (
+        request.auth.uid == resource.data.userId || isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+    // ── Digital Products ──
+    match /digitalProducts/{productId} {
+      allow read: if true;
+      allow create: if request.auth != null && isCreator();
+      allow update: if request.auth != null && (
+        request.auth.uid == resource.data.creatorId || isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // ── Purchases ──
+    match /purchases/{purchaseId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == resource.data.userId
+        || request.auth.uid == resource.data.creatorId
+        || isAdmin()
+      );
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
     }
   }
 }

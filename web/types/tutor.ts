@@ -1,4 +1,4 @@
-﻿export interface Tutor {
+export interface Tutor {
   id: string;
   userId: string;
   name: string;
@@ -42,6 +42,9 @@ export interface SocialLinks {
   linkedin?: string;
   twitter?: string;
   email?: string;
+  website?: string;
+  youtube?: string;
+  instagram?: string;
 }
 
 export interface TutorReview {

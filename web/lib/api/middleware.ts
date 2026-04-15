@@ -527,5 +527,3 @@ declare global {
   }
 }
 
-// Re-export types for convenience
-export type { FirebaseAuthContext, ApiErrorResponse, ApiSuccessResponse };

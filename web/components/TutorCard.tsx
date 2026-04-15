@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
 import { Star, Users } from "lucide-react";
 import type { TutorCardProps } from "@/types/tutor";
 
@@ -18,11 +17,10 @@ export function TutorCard({
   curriculums,
   reviewCount,
 }: TutorCardProps) {
-  const locale = useLocale();
   const router = useRouter();
 
   const handleClick = () => {
-    router.push(`/${locale}/tutors/${id}`);
+    router.push(`/tutors/${id}`);
   };
 
   return (
@@ -80,7 +78,7 @@ export function TutorCard({
           <div className="flex items-center gap-4">
             <div>
               <p className="text-xs text-gray-500">Hourly Rate</p>
-              <p className="font-semibold text-gray-900">${hourlyRate}</p>
+              <p className="font-semibold text-gray-900">{"₹"}{hourlyRate}</p>
             </div>
             <div>
               <p className="text-xs text-gray-500">Experience</p>

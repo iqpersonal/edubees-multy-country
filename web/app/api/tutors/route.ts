@@ -45,7 +45,6 @@ export async function GET(request: NextRequest) {
     const validation = validateTutorFilters(filterParams);
     if (!validation.valid) {
       const errorMessage = createValidationError(validation.errors);
-      console.warn('Tutor filter validation failed:', validation.errors);
       return NextResponse.json({ error: errorMessage }, { status: 400 });
     }
 

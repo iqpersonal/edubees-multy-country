@@ -1,4 +1,5 @@
-import { firebaseAdmin } from '../config/firebase';
+﻿import { firebaseAdmin } from '../config/firebase';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/user';
 
@@ -54,8 +55,9 @@ export class AuthService {
     const accessToken = this.generateAccessToken(userId, user.role);
     const refreshToken = this.generateRefreshToken(userId);
 
-    // 4. Save Refresh Token (hashed in production)
-    await firebaseAdmin.firestore().collection('user_secrets').doc(userId).set({ refreshToken }, { merge: true });
+    // 4. Save Refresh Token (hashed)
+    const hashedToken = this.hashToken(refreshToken);
+    await firebaseAdmin.firestore().collection('user_secrets').doc(userId).set({ refreshToken: hashedToken }, { merge: true });
 
     return { accessToken, refreshToken, user };
   }
@@ -65,19 +67,27 @@ export class AuthService {
       const decoded: any = jwt.verify(token, REFRESH_SECRET);
       const userId = decoded.userId;
 
-      // Verify against DB
+      // Verify against DB — hash the incoming token before comparing
+      const hashedToken = this.hashToken(token);
       const secretsDoc = await firebaseAdmin.firestore().collection('user_secrets').doc(userId).get();
-      if (!secretsDoc.exists || secretsDoc.data()?.refreshToken !== token) {
+      if (!secretsDoc.exists || secretsDoc.data()?.refreshToken !== hashedToken) {
         throw new Error('Invalid refresh token');
       }
 
       const userDoc = await firebaseAdmin.firestore().collection('users').doc(userId).get();
+      if (!userDoc.exists) {
+        throw new Error('User not found');
+      }
       const user = userDoc.data() as User;
 
       return { accessToken: this.generateAccessToken(userId, user.role) };
     } catch (error) {
       throw new Error('Token refresh failed');
     }
+  }
+
+  private hashToken(token: string): string {
+    return crypto.createHash('sha256').update(token).digest('hex');
   }
 
   private generateAccessToken(userId: string, role: string): string {
